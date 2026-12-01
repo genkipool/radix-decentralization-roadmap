@@ -1,4 +1,4 @@
-[← Índice](../../README.es.md) · [Anterior: Capítulo 8: hoja de ruta](08-hoja-de-ruta.md) · [Siguiente: Capítulo 10: guía de implementación paso a paso](10-guia-de-implementacion.md)
+[← Índice](../../README.es.md) · [Anterior: Capítulo 8: qué va primero, fases F0–F5 y las tres etapas finales](08-hoja-de-ruta.md) · [Siguiente: Capítulo 10: cómo se construye el sustituto del Gateway: indexador, lecturas en el nodo y archivo](10-guia-de-implementacion.md)
 
 <a id="s9"></a>
 
@@ -329,6 +329,9 @@ sequenceDiagram
 
 ### R11. Migrar el núcleo de Java a Rust (P1 para 4 GB con margen, XL)
 
+> [!IMPORTANT]
+> **Esta es la etapa final A** del capítulo [8](08-hoja-de-ruta.md#s8-2): seguir mejorando Babylon. Solo se ejecuta si la gobernanza elige A; no forma parte del trabajo común F0–F4 (sección [8.1](08-hoja-de-ruta.md#s8-1)).
+
 > [!NOTE]
 > **Referencia en otras redes:** en Solana, Frankendancer combina componentes del nuevo cliente Firedancer con los del cliente existente, un ejemplo real de sustitución por partes. Ver capítulo [12](12-referencias-otras-redes.md#s12).
 
@@ -526,4 +529,4 @@ Comprobado en el código de `babylon-node` (rama `develop`):
 
 ---
 
-[← Índice](../../README.es.md) · [Anterior: Capítulo 8: hoja de ruta](08-hoja-de-ruta.md) · [Siguiente: Capítulo 10: guía de implementación paso a paso](10-guia-de-implementacion.md)
+[← Índice](../../README.es.md) · [Anterior: Capítulo 8: qué va primero, fases F0–F5 y las tres etapas finales](08-hoja-de-ruta.md) · [Siguiente: Capítulo 10: cómo se construye el sustituto del Gateway: indexador, lecturas en el nodo y archivo](10-guia-de-implementacion.md)

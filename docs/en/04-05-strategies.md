@@ -1,8 +1,8 @@
-[← Index](../../README.md) · [Previous: Chapter 3: what the node offers today and what it lacks](03-what-the-node-offers.md) · [Next: Chapter 6: recommended solution, storage, ideal solution and risks](06-recommended-solution.md)
+[← Index](../../README.md) · [Previous: Chapter 3: what the node offers today and what it lacks](03-what-the-node-offers.md) · [Next: Chapter 6: the light indexer eliminates the Gateway: cost, limits and verifiable reads](06-recommended-solution.md)
 
 <a id="s4"></a>
 
-# 4. Strategies evaluated
+# 4. Six ways to eliminate the Gateway
 
 ## E1. Clients talk directly to the Core and Engine State APIs, with no node changes
 
@@ -32,7 +32,7 @@
   - With the Foundation in maintenance mode, it depends on community developers and governance.
   - Long lead time.
 
-## E3. A light indexer next to the node, replacing the Gateway
+## E3. A light indexer next to the node, which eliminates the Gateway
 
 > [!IMPORTANT]
 > - **Is it possible?** Yes (without arbitrary historical state).
@@ -131,4 +131,4 @@ Scoring scale: 1 = bad, 5 = very good.
 
 ---
 
-[← Index](../../README.md) · [Previous: Chapter 3: what the node offers today and what it lacks](03-what-the-node-offers.md) · [Next: Chapter 6: recommended solution, storage, ideal solution and risks](06-recommended-solution.md)
+[← Index](../../README.md) · [Previous: Chapter 3: what the node offers today and what it lacks](03-what-the-node-offers.md) · [Next: Chapter 6: the light indexer eliminates the Gateway: cost, limits and verifiable reads](06-recommended-solution.md)

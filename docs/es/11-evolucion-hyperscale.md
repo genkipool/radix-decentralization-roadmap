@@ -1,4 +1,4 @@
-[← Índice](../../README.es.md) · [Anterior: Capítulo 10: guía de implementación paso a paso](10-guia-de-implementacion.md) · [Siguiente: Capítulo 12: referencias de otras redes descentralizadas](12-referencias-otras-redes.md)
+[← Índice](../../README.es.md) · [Anterior: Capítulo 10: cómo se construye el sustituto del Gateway: indexador, lecturas en el nodo y archivo](10-guia-de-implementacion.md) · [Siguiente: Capítulo 12: referencias de otras redes descentralizadas](12-referencias-otras-redes.md)
 
 <a id="s11"></a>
 
@@ -329,4 +329,4 @@ Son estimaciones de orden de magnitud, para planificar, no presupuestos:
 
 ---
 
-[← Índice](../../README.es.md) · [Anterior: Capítulo 10: guía de implementación paso a paso](10-guia-de-implementacion.md) · [Siguiente: Capítulo 12: referencias de otras redes descentralizadas](12-referencias-otras-redes.md)
+[← Índice](../../README.es.md) · [Anterior: Capítulo 10: cómo se construye el sustituto del Gateway: indexador, lecturas en el nodo y archivo](10-guia-de-implementacion.md) · [Siguiente: Capítulo 12: referencias de otras redes descentralizadas](12-referencias-otras-redes.md)

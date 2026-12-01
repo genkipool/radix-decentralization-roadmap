@@ -1,4 +1,4 @@
-[← Index](../../README.md) · [Previous: Scope and chapters 1-2: current situation, who depends on the Gateway, explorers and Olympia](01-02-current-situation.md) · [Next: Chapters 4-5: the six strategies evaluated and their comparison](04-05-strategies.md)
+[← Index](../../README.md) · [Previous: Scope and chapters 1-2: current situation, who depends on the Gateway, explorers and Olympia](01-02-current-situation.md) · [Next: Chapters 4-5: six ways to eliminate the Gateway, compared with data](04-05-strategies.md)
 
 <a id="s3"></a>
 
@@ -64,4 +64,4 @@
 
 ---
 
-[← Index](../../README.md) · [Previous: Scope and chapters 1-2: current situation, who depends on the Gateway, explorers and Olympia](01-02-current-situation.md) · [Next: Chapters 4-5: the six strategies evaluated and their comparison](04-05-strategies.md)
+[← Index](../../README.md) · [Previous: Scope and chapters 1-2: current situation, who depends on the Gateway, explorers and Olympia](01-02-current-situation.md) · [Next: Chapters 4-5: six ways to eliminate the Gateway, compared with data](04-05-strategies.md)

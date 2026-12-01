@@ -1,4 +1,4 @@
-[← Index](../../README.md) · [Previous: Chapter 8: roadmap](08-roadmap.md) · [Next: Chapter 10: step-by-step implementation guide](10-implementation-guide.md)
+[← Index](../../README.md) · [Previous: Chapter 8: what comes first, phases F0-F5 and the three final stages](08-roadmap.md) · [Next: Chapter 10: how the Gateway replacement is built: indexer, reads in the node and archive](10-implementation-guide.md)
 
 <a id="s9"></a>
 
@@ -329,6 +329,9 @@ sequenceDiagram
 
 ### R11. Migrate the node core from Java to Rust (P1 for 4 GB with headroom, XL)
 
+> [!IMPORTANT]
+> **This is final stage A** from chapter [8](08-roadmap.md#s8-2): keep improving Babylon. It only runs if governance chooses A; it is not part of the common work F0-F4 (section [8.1](08-roadmap.md#s8-1)).
+
 > [!NOTE]
 > **Reference from other networks:** on Solana, Frankendancer combines components of the new Firedancer client with those of the existing client, a real example of piece-by-piece replacement. See chapter [12](12-references-other-networks.md#s12).
 
@@ -526,4 +529,4 @@ Checked in the `babylon-node` code (`develop` branch):
 
 ---
 
-[← Index](../../README.md) · [Previous: Chapter 8: roadmap](08-roadmap.md) · [Next: Chapter 10: step-by-step implementation guide](10-implementation-guide.md)
+[← Index](../../README.md) · [Previous: Chapter 8: what comes first, phases F0-F5 and the three final stages](08-roadmap.md) · [Next: Chapter 10: how the Gateway replacement is built: indexer, reads in the node and archive](10-implementation-guide.md)

@@ -1,4 +1,4 @@
-[← Índice](../../README.es.md) · [Anterior: Capítulo 11: etapa final B, migración a Hyperscale](11-evolucion-hyperscale.md) · [Siguiente: Capítulo 13: etapa final alternativa, Xi'an con Scrypto](13-xian-con-scrypto.md)
+[← Índice](../../README.es.md) · [Anterior: Capítulo 11: etapa final B, migración a Hyperscale](11-evolucion-hyperscale.md) · [Siguiente: Capítulo 13: etapa final C, Xi'an con Scrypto](13-xian-con-scrypto.md)
 
 <a id="s12"></a>
 
@@ -162,4 +162,4 @@ Ninguno de estos puntos se usa como argumento en el informe.
 
 ---
 
-[← Índice](../../README.es.md) · [Anterior: Capítulo 11: etapa final B, migración a Hyperscale](11-evolucion-hyperscale.md) · [Siguiente: Capítulo 13: etapa final alternativa, Xi'an con Scrypto](13-xian-con-scrypto.md)
+[← Índice](../../README.es.md) · [Anterior: Capítulo 11: etapa final B, migración a Hyperscale](11-evolucion-hyperscale.md) · [Siguiente: Capítulo 13: etapa final C, Xi'an con Scrypto](13-xian-con-scrypto.md)

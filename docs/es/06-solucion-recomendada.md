@@ -1,8 +1,8 @@
-[← Índice](../../README.es.md) · [Anterior: Capítulos 4-5: las seis estrategias evaluadas y su comparativa](04-05-estrategias.md) · [Siguiente: Capítulo 7: cambios concretos en cada repositorio](07-cambios-por-repositorio.md)
+[← Índice](../../README.es.md) · [Anterior: Capítulos 4-5: seis formas de eliminar el Gateway, comparadas con datos](04-05-estrategias.md) · [Siguiente: Capítulo 7: qué hay que cambiar en cada repositorio para eliminar el Gateway](07-cambios-por-repositorio.md)
 
 <a id="s6"></a>
 
-# 6. Solución recomendada y por qué
+# 6. El indexador ligero elimina el Gateway: coste, límites y lecturas verificables
 
 > [!IMPORTANT]
 > - **¿Es posible?** Sí. Es la solución recomendada a corto plazo.
@@ -346,7 +346,7 @@ flowchart TB
 1. **Lecturas por lotes en el nodo (N7, sección [7.2](07-cambios-por-repositorio.md#s7-2)).** Un endpoint que reciba varias entidades y devuelva sus datos leídos en **una sola instantánea** de la base de datos. RocksDB ofrece lecturas múltiples (`MultiGet`, disponible también en el crate `rocksdb` de Rust), que reducen el coste por clave frente a lecturas sueltas. N7 pasa de P2 a **P1**.
 2. **Caché en el indexador, invalidada por `state_version`.** El indexador sabe exactamente qué entidades cambian en cada transacción (tabla `entity_tx`). Una respuesta guardada sigue siendo válida mientras no llegue una transacción posterior que toque esa entidad. Como las escrituras son pocas, las lecturas repetidas se pueden servir desde la caché.
 3. **Usar las lecturas agregadas que el nodo ya tiene.** Por ejemplo, `/lts/state/account-all-fungible-resource-balances` devuelve todos los saldos fungibles de una cuenta en una llamada.
-4. **Límites por petición y por IP** (modo público N6 y capas del servidor del indexador, sección [10.1](10-guia-de-implementacion.md#s10-1)), para que un solo cliente no pueda agotar el nodo.
+4. **Límites por petición y por IP** (modo público N6 y capas del servidor del indexador, sección [10.1](10-guia-de-implementacion.md#s10-1)), para que un solo cliente no pueda agotar el nodo. La sección [10.10](10-guia-de-implementacion.md#s10-10) detalla las capas de protección.
 5. **Varios nodos de lectura** con conmutación por error en los clientes ([10.2](10-guia-de-implementacion.md#s10-2), [10.4](10-guia-de-implementacion.md#s10-4)): si uno está saturado, el cliente usa otro.
 6. **Prueba de carga como criterio de aceptación.**
    - Reproducir el tráfico real grabado para las pruebas de conformidad ([10.1](10-guia-de-implementacion.md#s10-1)) contra nodos de 4, 8 y 16 GB, a ritmos crecientes.
@@ -435,4 +435,4 @@ flowchart TB
 
 ---
 
-[← Índice](../../README.es.md) · [Anterior: Capítulos 4-5: las seis estrategias evaluadas y su comparativa](04-05-estrategias.md) · [Siguiente: Capítulo 7: cambios concretos en cada repositorio](07-cambios-por-repositorio.md)
+[← Índice](../../README.es.md) · [Anterior: Capítulos 4-5: seis formas de eliminar el Gateway, comparadas con datos](04-05-estrategias.md) · [Siguiente: Capítulo 7: qué hay que cambiar en cada repositorio para eliminar el Gateway](07-cambios-por-repositorio.md)

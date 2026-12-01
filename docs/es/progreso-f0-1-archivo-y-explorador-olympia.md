@@ -1,4 +1,4 @@
-[← Índice](../../README.es.md) · [Capítulo 8: hoja de ruta](08-hoja-de-ruta.md) · [Sección 10.5: archivo verificable de Olympia](10-guia-de-implementacion.md#s10-5)
+[← Índice](../../README.es.md) · [Capítulo 8: qué va primero, fases F0–F5 y las tres etapas finales](08-hoja-de-ruta.md) · [Sección 10.5: archivo verificable de Olympia](10-guia-de-implementacion.md#s10-5)
 
 <a id="f0-1"></a>
 
@@ -290,4 +290,4 @@ Los tres ejemplos se han ejecutado contra el archivo publicado, y cada consulta 
 
 ---
 
-[← Índice](../../README.es.md) · [Capítulo 8: hoja de ruta](08-hoja-de-ruta.md) · [Sección 10.5: archivo verificable de Olympia](10-guia-de-implementacion.md#s10-5)
+[← Índice](../../README.es.md) · [Capítulo 8: qué va primero, fases F0–F5 y las tres etapas finales](08-hoja-de-ruta.md) · [Sección 10.5: archivo verificable de Olympia](10-guia-de-implementacion.md#s10-5)

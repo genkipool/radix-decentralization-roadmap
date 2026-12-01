@@ -1,8 +1,8 @@
-[← Índice](../../README.es.md) · [Anterior: Capítulo 6: solución recomendada, almacenamiento, solución ideal y riesgos](06-solucion-recomendada.md) · [Siguiente: Capítulo 8: hoja de ruta](08-hoja-de-ruta.md)
+[← Índice](../../README.es.md) · [Anterior: Capítulo 6: el indexador ligero elimina el Gateway: coste, límites y lecturas verificables](06-solucion-recomendada.md) · [Siguiente: Capítulo 8: qué va primero, fases F0–F5 y las tres etapas finales](08-hoja-de-ruta.md)
 
 <a id="s7"></a>
 
-# 7. Cambios por repositorio
+# 7. Qué hay que cambiar en cada repositorio para eliminar el Gateway
 
 Cada cambio indica su prioridad y su esfuerzo. La valoración global de cada bloque está en el capítulo [4](04-05-estrategias.md#s4), el capítulo [6](06-solucion-recomendada.md#s6) y el capítulo [9](09-nodos-ligeros.md#s9).
 
@@ -84,6 +84,8 @@ Esfuerzo: **S** días · **M** 1-3 semanas · **L** más de un mes · **XL** var
 Los cambios para **reducir la RAM y el disco del nodo** (R1-R11: ajustes de RocksDB, poda, arranque desde un snapshot verificado, actualización de protocolo de la estadística de propuestas y migración de Java a Rust) están en el **capítulo [9](09-nodos-ligeros.md#s9)**, con el detalle de cada uno en la sección [9.4](09-nodos-ligeros.md#s9-4).
 
 Todos los índices deben ser **flags opcionales**, como los que ya existen, para no penalizar a los validadores que no quieran servir lecturas.
+
+La compilación del nodo para x86_64 y ARM64 depende hoy de ejecutores propios de la Foundation; la sección [10.11](10-guia-de-implementacion.md#s10-11) explica cómo puede hacerla la comunidad.
 
 <a id="s7-3"></a>
 
@@ -207,7 +209,7 @@ Las referencias de línea corresponden a `connector-extension-iroh`; en `connect
 
 No usan el Gateway, pero son infraestructura P1 que también depende de un único operador:
 
-- **`radix-connect-iroh`:** ya admite relé propio (`Relays::Custom`, `crates/radix-connect-iroh/src/config.rs:15-18`). P2: varios relés propios y pkarr propio.
+- **`radix-connect-iroh`:** ya admite relé propio (`Relays::Custom`, `crates/radix-connect-iroh/src/config.rs:15-18`). P2: varios relés propios y pkarr propio. La sección [10.9](10-guia-de-implementacion.md#s10-9) explica cómo alojar un relé.
 - **`radix-connect-webrtc`:** P2/S. Permitir **sustituir** los STUN de Google (`src/connector/connector-client.ts:115-131`), no solo añadir otros.
 - **`radix-connect-relay` y `signaling-server`:** P1/S. Publicar imágenes y guías para alojarlos uno mismo y anunciarlos con el mismo mecanismo de descubrimiento (D).
 
@@ -316,4 +318,4 @@ Implementa la sección [6.5](06-solucion-recomendada.md#s6-5), y comparte su val
 
 ---
 
-[← Índice](../../README.es.md) · [Anterior: Capítulo 6: solución recomendada, almacenamiento, solución ideal y riesgos](06-solucion-recomendada.md) · [Siguiente: Capítulo 8: hoja de ruta](08-hoja-de-ruta.md)
+[← Índice](../../README.es.md) · [Anterior: Capítulo 6: el indexador ligero elimina el Gateway: coste, límites y lecturas verificables](06-solucion-recomendada.md) · [Siguiente: Capítulo 8: qué va primero, fases F0–F5 y las tres etapas finales](08-hoja-de-ruta.md)

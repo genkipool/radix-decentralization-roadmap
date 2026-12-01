@@ -1,17 +1,18 @@
-[← Index](../../README.md) · [Previous: Chapter 7: concrete changes in each repository](07-per-repository-changes.md) · [Next: Chapter 9: lighter nodes (RAM and disk) and the Java to Rust migration](09-lighter-nodes.md)
+[← Index](../../README.md) · [Previous: Chapter 7: what must change in each repository to eliminate the Gateway](07-per-repository-changes.md) · [Next: Chapter 9: lighter nodes (RAM and disk) and the Java to Rust migration](09-lighter-nodes.md)
 
 <a id="s8"></a>
 
-# 8. Roadmap
+# 8. What comes first: phases F0-F5, the 2027 decision and the three final stages
 
 > [!IMPORTANT]
 > - **Is it possible?** Only partly before 31 Dec 2026: the critical subset of the light indexer can have a prototype if work starts now; the rest of the plan arrives in 2027 and later years.
-> - **Difficulty:** Medium for the short-term schedule; very high for phases F4-F5.
+> - **Difficulty:** Medium for the short-term schedule; very high for verifiable reads (F4) and for the final stage that is chosen (F5).
 > - **Effort and timeline:** dates assume a dedicated team of about 4-5 full-time people (an assumption of this report); with fewer people, timelines lengthen.
+> - **What this chapter settles:** the order of the common work (F0-F4) and the moment, in Sep 2027, when governance chooses **one** of the three final stages: A, B or C (section [8.2](#s8-2)).
 
 ```mermaid
 gantt
-    title Indicative roadmap (assumes a dedicated team of 4-5 people)
+    title Indicative order of work (assumes a dedicated team of 4-5 people)
     dateFormat YYYY-MM-DD
     axisFormat %b %Y
     section Urgent
@@ -30,14 +31,14 @@ gantt
     R5-R8 pruning with export-then-prune (N10) :2027-03-01, 150d
     R9 verified snapshot bootstrap           :2027-04-01, 180d
     R10 protocol update                      :2027-07-01, 120d
-    section Ideal
+    section Common
     Verifiable reads and light client        :2027-09-01, 540d
-    section Final evolution
+    section Decision and chosen stage
     C0 measurement with mainnet history      :2027-01-01, 240d
-    Decision between FINAL A, B and C    :milestone, 2027-09-30, 0d
-    FINAL A · R11 Java to Rust                     :2027-10-01, 600d
-    FINAL B · migration to Hyperscale              :2027-10-01, 1095d
-    FINAL C · Xi'an with Scrypto (C1-C6)           :2027-10-01, 1460d
+    Decision between FINAL A, B and C        :milestone, 2027-09-30, 0d
+    FINAL A · R11 and node tuning            :2027-10-01, 600d
+    FINAL B · migration to Hyperscale        :2027-10-01, 1095d
+    FINAL C · Xi'an with Scrypto (C1-C6)     :2027-10-01, 1460d
 ```
 
 | Phase | Indicative dates | Content | Result |
@@ -46,25 +47,27 @@ gantt
 | **F1** | Jan-Feb 2027 | History, NFT-location and role-rule indexes. Explorer indexes (holders, statistics, search). Resubmission. Public mode. Snapshots. R3-R4 (validators without API indexes; receipts without previous values). Indexer cache and load test of a public read node ([6.4](06-recommended-solution.md#s6-4)). Validator `api_endpoints` convention. First release of `radix-explorer`. History segment format v1 and first public mirrors ([6.5](06-recommended-solution.md#s6-5)). | Parity with what clients use. Explorers without the Gateway. Several node operators serving data with the indexer. |
 | **F2** | Feb-Apr 2027 | Clients: lists with failover and discovery (Sargon, wallets, RDT, ROLA, extension, SDK). Resubmission in Sargon. Fixes (`BaseUrlInterceptor`, hard-coded mainnet, hard-coded services). | No central default provider |
 | **F3** | 2027 | Stage C0 of chapter [13](13-xian-with-scrypto.md#s13) (measurement with mainnet history), before the decision on the final evolution. `babylon-node`: N1, N6, N7, N5b, then N2-N4. R5-R8 (disk reduction and pruned node, with the export-then-prune rule and N10) and R9 (verified snapshot bootstrap). Snapshot capture in consultation. | Every node is an access point; the indexer becomes optional |
-| **F4** | 2027-2029 | Phased migration of the core to Rust (R11), **if governance chooses FINAL A** (section [11.8](11-hyperscale-evolution.md#s11-8)); with FINAL C, R11 is replaced by stage C4, within F5. Protocol update R10. Verifiable reads and light client ([6.2](06-recommended-solution.md#s6-2), [10.6](10-implementation-guide.md#s10-6)). | 4 GB nodes with headroom; access without trusting the node |
-| **F5** | After the governance decision | Migration to Hyperscale (chapter [11](11-hyperscale-evolution.md#s11)) **or** evolution of Babylon into Xi'an with Scrypto (chapter [13](13-xian-with-scrypto.md#s13), stages C1-C6). For Hyperscale: mainnet readiness, read API and indexer, wallets, genesis with verifiable claims, dApp rewrites. | Final evolution of Radix, if the community adopts it |
+| **F4** | 2027-2029 | **Common work that does not depend on the decision:** R10 (per-validator proposal statistics), Merkle-proof endpoint and light client ([6.2](06-recommended-solution.md#s6-2), [10.6](10-implementation-guide.md#s10-6)) and design of the verifiable indexes. **R11 is not here:** it is stage A and only runs if A is chosen (section [8.2](#s8-2)). | Access without trusting the node; the base is ready for A, B or C |
+| **F5** | From Oct 2027 | **The chosen final stage, one only:** **A** keep improving Babylon (R11 and R1-R10 tuning, chapter [9](09-lighter-nodes.md#s9)); **B** migrate to Hyperscale (chapter [11](11-hyperscale-evolution.md#s11)); **C** shard Babylon with Scrypto (chapter [13](13-xian-with-scrypto.md#s13), stages C1-C6). They are compared in section [8.2](#s8-2). | One final evolution, decided with the C0 report |
 
 <a id="s8-1"></a>
 
 ## 8.1 The phases step by step
 
-Each phase gives its goal, the steps in order, what is delivered and how to know it is finished. Phases F0-F3 do not depend on the decision about the final evolution; F4 and F5 do.
+Each phase gives its goal, the steps in order, what is delivered and how to know it is finished. **F0-F4 are common work: they do not depend on which final stage is chosen. Only F5 changes with the decision.**
+
+The usual confusion is to treat A as a phase before the decision. It is not: **A, B and C are the three options of F5** and are compared in section [8.2](#s8-2).
 
 **How each goal advances across the phases:**
 
-| Goal | F0 | F1 | F2 | F3 | F4 | F5 |
+| Goal | F0 | F1 | F2 | F3 | F4 (common) | F5 (chosen stage) |
 |---|---|---|---|---|---|---|
-| 1. Remove the Gateway | Prototype of the critical subset | Parity with what clients use | Clients with no central URL | Reads inside the node (E2) | — | API of the final network |
-| 2. Network access that depends on no one | History experiment | Several operators; replicated segments | On-ledger discovery and failover | Every node is an access point; export, then prune | Verifiable reads | — |
-| 3. Lighter nodes | Measure; R1-R2 | R3-R4 | — | R5-R9 | R11 (FINAL A) | C4 (FINAL C) |
-| 4. Everything on Layer 1 | — | `api_endpoints` on ledger | — | — | R10; verifiable indexes | Final evolution on Layer 1 |
-| 5. Preserve history | Olympia archive; history experiment | Segments v1 and public mirrors | — | N10 and export, then prune | — | Per-shard export (B and C) |
-| 6. Final evolution | — | Stage C0: starts (Jan 2027) | — | C0: report (Aug 2027); decision (Sep 2027) | — | FINAL A, B or C |
+| 1. Remove the Gateway | Prototype of the critical subset | Parity with what clients use | Clients with no central URL | Reads inside the node (E2) | — | A: Babylon's current API; B: Hyperscale's new API; C: per-shard API |
+| 2. Network access that depends on no one | History experiment | Several operators; replicated segments | On-ledger discovery and failover | Every node is an access point; export, then prune | Verifiable reads | A: kept; B: must be built; C: per-shard reads |
+| 3. Lighter nodes | Measure; R1-R2 | R3-R4 | — | R5-R9 | R10 and verifiable reads | A: R11; B: Hyperscale node; C: stage C4 |
+| 4. Everything on Layer 1 | — | `api_endpoints` on ledger | — | — | R10; verifiable indexes | A: same Layer 1; B: new Layer 1; C: same Layer 1, sharded |
+| 5. Preserve history | Olympia archive; history experiment | Segments v1 and public mirrors | — | N10 and export, then prune | — | A: unchanged; B: separate archive; C: per-shard export |
+| 6. Final evolution | — | Stage C0 starts (Jan 2027) | — | C0 report (Aug 2027) | — | Decision (Sep 2027) and one of A, B or C |
 
 ### F0 · Nov-Dec 2026: save what is urgent and prove the replacement
 
@@ -123,28 +126,75 @@ Each phase gives its goal, the steps in order, what is delivered and how to know
 **Deliverables:** node releases with these options; history segments with receipts; C0 report.
 **Success criterion:** a validator fits in 500 GB; a new node starts in hours from a verified snapshot; the full history is in at least three independent, verified replicas.
 
-### F4 · 2027-2029: node in Rust and verifiable reads
+### F4 · 2027-2029: the common work that does not depend on the decision
 
-**Goal:** comfortable headroom in 4 GB, and a wallet that does not have to trust any node.
+**Goal:** headroom in 4 GB and reads the wallet can verify, without prejudging the final choice.
 
-1. R11: phased migration of the core to Rust, if governance chooses FINAL A. If it chooses FINAL C, R11 is not done: stage C4 replaces it, within F5.
-2. R10: protocol update for the proposal statistics.
-3. Merkle-proof endpoint and light client in Rust and WebAssembly ([6.2](06-recommended-solution.md#s6-2), [10.6](10-implementation-guide.md#s10-6)).
-4. Design of the verifiable indexes, together with R10.
+1. R10: protocol update for per-validator proposal statistics.
+2. Merkle-proof endpoint and light client in Rust and WebAssembly ([6.2](06-recommended-solution.md#s6-2), [10.6](10-implementation-guide.md#s10-6)).
+3. Design of the verifiable indexes, together with R10.
+4. Use the C0 report (F3) to prepare the Sep 2027 decision.
 
-**Deliverables:** node in Rust; light client in Sargon and in the browser.
+**R11 is not in this phase.** It is stage A and only runs if governance chooses it (section [8.2](#s8-2)).
+
+**Deliverables:** node with a proof endpoint; light client in Sargon and in the browser; design of the verifiable indexes; C0 report.
 **Success criterion:** the wallet verifies every read against the signed roots; a node runs in 4 GB with headroom.
 
-### F5 · after the governance decision: final evolution
+### F5 · From Oct 2027: the chosen final stage
 
-**Goal:** carry out the chosen final stage.
+**Goal:** carry out **one only** of the three stages, with the same level of detail for all three.
 
-- **FINAL A (keep improving Babylon):** complete R11 and keep tuning the node (R1-R10) as the network grows.
-- **FINAL B (Hyperscale):** mainnet readiness, read API and indexer, wallets, genesis with verifiable claims and dApp rewrites (chapter [11](11-hyperscale-evolution.md#s11), strategy M1).
-- **FINAL C (Xi'an with Scrypto):** stages C1-C6 of chapter [13](13-xian-with-scrypto.md#s13).
+- **A · Keep improving Babylon:** R11 (Java to Rust) and R1-R10 tuning as the network grows. Chapter [9](09-lighter-nodes.md#s9).
+- **B · Migrate to Hyperscale:** mainnet readiness, read API and indexer, wallets, genesis with verifiable claims and dApp rewrites (chapter [11](11-hyperscale-evolution.md#s11), strategy M1).
+- **C · Shard Babylon with Scrypto:** stages C1-C6 of chapter [13](13-xian-with-scrypto.md#s13).
 
-**Decision criteria:** the C0 report, Hyperscale's maturity, the team available and the network's capacity demand (section [13.11](13-xian-with-scrypto.md#s13-11)).
+The three are compared on the same criteria in section [8.2](#s8-2); how to decide is in [8.3](#s8-3).
+
+**Deliverables:** those of the chosen stage.
+**Success criterion:** the chosen stage works without reintroducing a central service or a single point of failure.
+
+<a id="s8-2"></a>
+
+## 8.2 The three final stages, with the same detail
+
+A, B and C are **mutually exclusive**: one is chosen. All three start from the same point (Babylon without the Gateway and with verifiable reads) and none is "the alternative" to another: **A** stays on the same network without sharding, **B** moves to a new network and **C** shards the current network while keeping Scrypto.
+
+| | **FINAL A · Keep improving Babylon** | **FINAL B · Migrate to Hyperscale** | **FINAL C · Shard Babylon with Scrypto** |
+|---|---|---|---|
+| **What it is** | Stay on Babylon, with a lighter node in Rust. | Adopt Hyperscale as a new network: another virtual machine, other addresses and no Scrypto. | Shard Babylon on its own chain, keeping Scrypto, addresses and balances. |
+| **How it is reached** | Protocol updates and a change of node implementation; no new genesis. | New genesis and verifiable claim of balances (strategy M1). | Protocol updates in stages (C1-C6). |
+| **What is kept** | Everything: dApps, addresses, balances, history and API. | The network and the balances; keys, with a new address; history, separately. | Everything: dApps, addresses, balances and history. |
+| **What must be rewritten** | Nothing in the dApps. The Java core of the node is replaced by Rust (R11), in phases. | All dApps and Scrypto contracts, with the Hyperscale SDK. | Nothing in the dApps; some need adjustments. The engine (access list), the state and consensus change. |
+| **What is reused from the report** | R1-R11 and all the work of F0-F4. | Indexer, discovery, snapshots, Merkle proofs and `LedgerBackend`. | Indexer, discovery, snapshots, Merkle proofs and `LedgerBackend`; from Hyperscale, networking and signature libraries, not consensus. |
+| **Effort** | ~40-65 person-months in total (R1-R11; R1-R10 are already in F0-F4). | ~110-210 person-months, excluding the dApps. | ~150-280 person-months. |
+| **Timeline** | 1-3 years. | 2-4 years. | 3-5 years. |
+| **Difficulty** | Medium to very high (R11). | Very high. | Very high. |
+| **Main risk** | R11 is very large (30-50 person-months) and adds no sharding: capacity grows only through optimisations. | Hyperscale is not in production yet and Scrypto is incompatible: the ecosystem must be rewritten. | Final capacity is not demonstrated and a new sharded consensus must be built. |
+| **When it makes most sense** | Capacity demand grows slowly and the dApps must not be touched. | Maximum capacity is the priority and the ecosystem accepts rewriting contracts and addresses. | Sharding is wanted without a new network, keeping dApps, addresses and balances. |
+| **Where it is detailed** | Chapter [9](09-lighter-nodes.md#s9), R11. | Chapter [11](11-hyperscale-evolution.md#s11). | Chapter [13](13-xian-with-scrypto.md#s13). |
+
+A's effort includes R1-R10, which are already done in F0-F4; B's and C's do not include that common work. The figures therefore do not add up.
+
+The "When it makes most sense" row summarises each option's trade-off; **it is not a recommendation**: the choice belongs to governance, with the C0 report and the comparison in section [13.11](13-xian-with-scrypto.md#s13-11).
+
+<a id="s8-3"></a>
+
+## 8.3 How the decision is made and what happens without one
+
+**Criteria for deciding (Sep 2027):**
+
+- the C0 report: how many transactions would touch several shards with real mainnet history;
+- Hyperscale's maturity: version, mainnet, read API and wallets;
+- the team and funding available;
+- the network's capacity demand;
+- the cost to the ecosystem: rewriting the dApps (B) or not (A and C).
+
+**What is common to all three.** F0-F4 (removing the Gateway, indexer, on-ledger discovery, verified snapshots, history and verifiable reads) serves all three. No decision throws that work away: B and C reuse it and A needs it.
+
+**If there is no decision.** The common work continues and the network keeps running without the Gateway, but no final stage starts. **A does not start on its own:** the network staying on Babylon is not the same as having chosen A, because A includes R11 and R11 only runs with an explicit decision.
+
+**What this chapter does not decide.** It does not recommend a final stage; it orders the work and makes the three options explicit, with the same criteria for all three. The full comparison is in section [8.2](#s8-2) and in [13.11](13-xian-with-scrypto.md#s13-11).
 
 ---
 
-[← Index](../../README.md) · [Previous: Chapter 7: concrete changes in each repository](07-per-repository-changes.md) · [Next: Chapter 9: lighter nodes (RAM and disk) and the Java to Rust migration](09-lighter-nodes.md)
+[← Index](../../README.md) · [Previous: Chapter 7: what must change in each repository to eliminate the Gateway](07-per-repository-changes.md) · [Next: Chapter 9: lighter nodes (RAM and disk) and the Java to Rust migration](09-lighter-nodes.md)

@@ -1,4 +1,4 @@
-[← Índice](../../README.es.md) · [Anterior: Capítulo 13: etapa final alternativa, Xi'an con Scrypto](13-xian-con-scrypto.md) · [Siguiente: Glosario](glosario.md)
+[← Índice](../../README.es.md) · [Anterior: Capítulo 13: etapa final C, Xi'an con Scrypto](13-xian-con-scrypto.md) · [Siguiente: Glosario](glosario.md)
 
 # Fuentes y metodología
 
@@ -46,7 +46,11 @@ Estas cuestiones no se han podido medir o verificar y conviene resolverlas con d
 - [Radix docs — Node setup (requisitos de hardware del nodo)](https://docs.radixdlt.com/docs/node-setup)
 - [Radix docs — Network Gateway](https://docs.radixdlt.com/docs/network-gateway)
 - [Radix docs — Optimizing Performance](https://docs.radixdlt.com/docs/node-optimizing-performance)
-- [Snapshots comunitarios del ledger (radix.live), histórico de tamaños](https://snapshots.radix.live/Validators-Latest/)
+- [Snapshots comunitarios del ledger (radix.live), histórico de tamaños](https://snapshots.radix.live/Validators-Latest/) y [script de la copia final de Olympia](https://snapshots.radix.live/olympia-end-snapshot.sh); los ficheros están en `ftp://snapshots.radix.live/.archive/.OLYMPIA-END/` (consultados el 4-nov-2026)
+- iroh: [relés propios (documentación)](https://docs.iroh.computer/iroh-services/relays/self-hosted), [crate `iroh-relay`](https://crates.io/crates/iroh-relay) (configuración revisada en la versión 1.4.1) e [imagen Docker](https://hub.docker.com/r/n0computer/iroh-relay)
+- [DuckDB — extensión de PostgreSQL](https://duckdb.org/docs/stable/core_extensions/postgres), [DuckDB-Wasm — problemas conocidos](https://duckdb.org/docs/current/clients/wasm/known_issues) y [sql.js-httpvfs](https://github.com/phiresky/sql.js-httpvfs)
+- [Cloudflare R2 — precios](https://developers.cloudflare.com/r2/pricing/)
+- [GitHub — ejecutores arm64 en repositorios públicos, disponibilidad general (7-ago-2025)](https://github.blog/changelog/2025-08-07-arm64-hosted-runners-for-public-repositories-are-now-generally-available/)
 - [PublicNode — snapshots](https://www.publicnode.com/snapshots)
 - [Radix Labs Roadmap — to Hyperscale and beyond (30-nov-2024)](https://www.radixdlt.com/blog/radix-labs-roadmap---to-hyperscale-and-beyond)
 - [radix.wiki — Xi'an](https://radix.wiki/contents/tech/releases/radix-mainnet-xian)
@@ -77,4 +81,4 @@ Estas cuestiones no se han podido medir o verificar y conviene resolverlas con d
 
 ---
 
-[← Índice](../../README.es.md) · [Anterior: Capítulo 13: etapa final alternativa, Xi'an con Scrypto](13-xian-con-scrypto.md) · [Siguiente: Glosario](glosario.md)
+[← Índice](../../README.es.md) · [Anterior: Capítulo 13: etapa final C, Xi'an con Scrypto](13-xian-con-scrypto.md) · [Siguiente: Glosario](glosario.md)

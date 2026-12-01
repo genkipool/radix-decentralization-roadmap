@@ -1,8 +1,8 @@
-[← Index](../../README.md) · [Previous: Chapter 6: recommended solution, storage, ideal solution and risks](06-recommended-solution.md) · [Next: Chapter 8: roadmap](08-roadmap.md)
+[← Index](../../README.md) · [Previous: Chapter 6: the light indexer eliminates the Gateway: cost, limits and verifiable reads](06-recommended-solution.md) · [Next: Chapter 8: what comes first, phases F0-F5 and the three final stages](08-roadmap.md)
 
 <a id="s7"></a>
 
-# 7. Per-repository changes
+# 7. What must change in each repository to eliminate the Gateway
 
 Each change states its priority and effort. The overall assessment of each block is in chapter [4](04-05-strategies.md#s4), chapter [6](06-recommended-solution.md#s6) and chapter [9](09-lighter-nodes.md#s9).
 
@@ -84,6 +84,8 @@ Effort: **S** days · **M** 1-3 weeks · **L** more than a month · **XL** sever
 The changes that **reduce node RAM and disk** (R1-R11: RocksDB tuning, pruning, verified snapshot bootstrap, the proposal-statistics protocol update and the Java-to-Rust migration) are in **chapter [9](09-lighter-nodes.md#s9)**, with each one detailed in section [9.4](09-lighter-nodes.md#s9-4).
 
 Every index should be an **optional flag**, like the existing ones, so validators who do not want to serve reads are not penalised.
+
+Building the node for x86_64 and ARM64 depends today on Foundation-run runners; section [10.11](10-implementation-guide.md#s10-11) explains how the community can do it.
 
 <a id="s7-3"></a>
 
@@ -207,7 +209,7 @@ Line references refer to `connector-extension-iroh`; in `connector-extension` th
 
 They do not use the Gateway, but they are P1 infrastructure that also depends on a single operator:
 
-- **`radix-connect-iroh`:** already supports a custom relay (`Relays::Custom`, `crates/radix-connect-iroh/src/config.rs:15-18`). P2: several custom relays and a custom pkarr.
+- **`radix-connect-iroh`:** already supports a custom relay (`Relays::Custom`, `crates/radix-connect-iroh/src/config.rs:15-18`). P2: several custom relays and a custom pkarr. Section [10.9](10-implementation-guide.md#s10-9) explains how to host a relay.
 - **`radix-connect-webrtc`:** P2/S. Allow **replacing** Google's STUN servers (`src/connector/connector-client.ts:115-131`), not just adding others.
 - **`radix-connect-relay` and `signaling-server`:** P1/S. Publish images and self-hosting guides, and announce instances through the same discovery mechanism (D).
 
@@ -316,4 +318,4 @@ Implements section [6.5](06-recommended-solution.md#s6-5) and shares its assessm
 
 ---
 
-[← Index](../../README.md) · [Previous: Chapter 6: recommended solution, storage, ideal solution and risks](06-recommended-solution.md) · [Next: Chapter 8: roadmap](08-roadmap.md)
+[← Index](../../README.md) · [Previous: Chapter 6: the light indexer eliminates the Gateway: cost, limits and verifiable reads](06-recommended-solution.md) · [Next: Chapter 8: what comes first, phases F0-F5 and the three final stages](08-roadmap.md)

@@ -2,7 +2,7 @@
 
 <a id="s10"></a>
 
-# 10. Step-by-step implementation guide
+# 10. How the Gateway replacement is built: indexer, reads in the node and archive
 
 The sections of this chapter inherit the assessment (is it possible?, difficulty and effort) of what they implement:
 
@@ -317,15 +317,28 @@ const rola = Rola({
 > **Status (8 Nov 2026):** completed except for sealing with several signatures and the IPFS, BitTorrent and Arweave replicas. The archive is on Hugging Face and archive.org, works in an explorer and has been verified against the Babylon genesis. Full step-by-step detail in the [F0.1 progress report](progress-f0-1-olympia-archive-and-explorer.md).
 
 1. **Get the data.** Ask the Foundation, or any operator that still has one, for a copy of the database of an Olympia node or of its Gateway (`olympia-gateway.radixdlt.com`, version 337,759,839). Alternatively, walk its per-account transaction endpoints for every account while it is still running.
+
+1. **Get the data.** There are three possible sources, from best to worst:
+   - **The Olympia Gateway database** (PostgreSQL), if the Foundation or an operator still has it. Transactions are already indexed by account, token and validator, so it only needs exporting.
+   - **The database of an Olympia node at the end of the network**, which exists on `snapshots.radix.live` (FTP, `.archive/.OLYMPIA-END/RADIXDB-api.tar.zst`, ~95 GiB, with API indexes; section [2.2](01-02-current-situation.md#s2-2)). Extracting the transactions from it requires reading it with the Olympia node software (`radixdlt/olympia-node`, archived), in a single pass, after hashing it first.
+   - **Walking the per-account transaction endpoints** of `olympia-gateway.radixdlt.com` (version 337,759,839) for every account. It was still responding on 4 Nov 2026, but it may be switched off at any time.
+
+   In all three cases, check the result against the Olympia Gateway while it exists: the final version (337,759,839) and samples of accounts and transactions must match.
 2. **Export.**
    - Transactions in order, in JSON Lines or Parquet files chunked by version range.
    - A **static index by address**: `rdx1…` → list of chunks and positions.
    - A file mapping each Olympia address to its Babylon account.
+   - **Suggested tool:** DuckDB reads a PostgreSQL database directly (the `postgres` extension) and writes zstd-compressed Parquet (`COPY … TO 'file.parquet' (FORMAT parquet, COMPRESSION zstd)`). Each table should be sorted by its lookup key (address, transaction hash, token, validator, version), so each query reads few blocks. The final size must be measured; no figure has been published.
 3. **Seal.**
    - Compute a Merkle tree over the files and publish the root.
    - Have **several independent people** sign the root and publish it, for example on RadixTalk and in a Babylon transaction with a message.
 4. **Publish** on IPFS (with several independent pinning services), BitTorrent and, if possible, Arweave.
 5. **Integrate** into the reference explorer and `olympia-wallet`: read the static index and download only the chunks needed.
+6. **Serve the archive without a database server.** Since the archive never changes, a file store that supports HTTP range requests (`Range`) is enough:
+   - The browser queries the files directly with **DuckDB-Wasm** (Parquet) or **sql.js-httpvfs** (SQLite with indexes). Both download only the parts of the file each query needs, not the whole archive.
+   - **Requirements and known limits:** the store must send CORS headers for `GET` and `HEAD`. The DuckDB-Wasm documentation warns that range requests can fail on Firefox and with some pre-signed S3 URLs, in which case the whole file is downloaded. This must be tested with the target browsers.
+   - **Hosting:** any S3-compatible store or static file server. For example, the Cloudflare R2 free tier includes 10 GB-month of storage and does not charge for egress (terms published in Nov 2026; check them before relying on them). A single provider would be another central dependency; it is avoided with several copies (IPFS, BitTorrent, other S3 stores) and with the hash sealed in step 3, which lets anyone verify any mirror.
+   - **Compatibility:** if `olympia-wallet` or the Olympia explorer must keep working unchanged, a small function can answer the Olympia Gateway routes they use by reading the same files. To also accept a Babylon account (`account_rdx16…`), note that its address is a hash of the public key and cannot be converted directly to `rdx1…`. It is only possible if the account has signed a Babylon transaction: the public key is recovered from that secp256k1 signature, and the Olympia address from the key.
 
 <a id="s10-6"></a>
 
@@ -398,6 +411,92 @@ The state tree window already keeps recent versions (`state_hash_tree.*`). For t
 - the measured size per epoch is published.
 
 **Afterwards:** add receipts in canonical form once N10 exists, move the exporter into the node and connect the receipt rule to R8's pruning.
+
+<a id="s10-9"></a>
+
+## 10.9 Own iroh relays for Radix Connect and read nodes
+
+> [!IMPORTANT]
+> - **Is it possible?** Yes. `iroh-relay` is open source and is hosted like any other service, and `radix-connect-iroh` already supports a custom relay.
+> - **Difficulty:** Low.
+> - **Effort and timeline:** days per relay; ~1 person-month to support several relays in the clients and announce them on ledger (estimate).
+
+**What a relay does.** In iroh, the relay helps two endpoints find each other and open a direct connection, and forwards traffic when a direct connection is not possible. Traffic is end-to-end encrypted, so the relay cannot read it. By default, clients use n0's public relays (`RelayMode::Default`), which are another central dependency. The details in this section refer to `iroh-relay` 1.4.1, the iroh version used by `radix-connect-iroh`.
+
+**Steps:**
+
+1. **Install.** The binary is in the `iroh-relay` crate and needs the `server` feature (`cargo install iroh-relay --features server`). There is also an official image, `n0computer/iroh-relay`. Use the same version as the clients' iroh library.
+2. **Configure** with a TOML file. Example with the fields of version 1.4.1:
+
+   ```toml
+   enable_relay = true
+   http_bind_addr = "[::]:80"
+   enable_quic_addr_discovery = true   # UDP 7842 by default; requires TLS
+   enable_metrics = false              # or protect port 9090
+
+   [tls]
+   hostname = "relay.example.org"
+   cert_mode = "LetsEncrypt"           # automatic certificate; or "Manual"
+   contact = "operator@example.org"
+   cert_dir = "/var/lib/iroh-relay/certs"
+
+   [limits]
+   accept_conn_limit = 50.0            # new connections per second
+   accept_conn_burst = 100
+   ```
+
+   - Ports: 80/TCP (HTTP and Let's Encrypt validation), 443/TCP (HTTPS) and 7842/UDP (QUIC address discovery).
+   - For local tests, `iroh-relay --dev` starts without TLS on port 3340.
+   - `[limits.client.rx]` also limits the bytes per second accepted from each client (`bytes_per_second`, `max_burst_bytes`).
+3. **Start** with `iroh-relay --config-path relay.toml`, as a system service or in a container with the file mounted.
+4. **Decide access** (the `access` field): `everyone` (default), an `allowlist` or `denylist` of endpoint IDs, `shared_token`, or `http`, which asks your own service about each connection.
+   - A token shipped in an open-source wallet **is not secret**. It is useful for private relays between operators, not for restricting a public relay. A public relay is protected with `limits`.
+5. **Use it in the clients** with `RelayMode::Custom(RelayMap::from_iter([...]))`, as `radix-connect-iroh` already does with one relay (`crates/radix-connect-iroh/src/session/endpoint.rs:70`).
+   - With several relays from different operators, each endpoint uses the closest one and moves to another if one fails. The iroh documentation recommends at least two relays in different regions.
+6. **Announce them on ledger**, through the same mechanism as read nodes (validator `api_endpoints` metadata, section [10.2](#s10-2)), so clients do not depend on a fixed list.
+7. **Where to host it.** The relay keeps no ledger state, so it can run on the same server as a node or on a separate machine. Its consumption depends on the traffic it forwards and must be measured. It can also be embedded in your own Rust binary, using the `iroh-relay` library with the `server` feature.
+
+<a id="s10-10"></a>
+
+## 10.10 Protecting a public read node from abuse
+
+> [!IMPORTANT]
+> - **Is it possible?** Yes. These are well-known techniques in web servers and other networks.
+> - **Difficulty:** Medium.
+> - **Effort and timeline:** ~1-2 person-months, together with public mode N6 and the load test in section [6.4](06-recommended-solution.md#s6-4) (estimate).
+
+**Principle.** Wallet code is open, so any address, identifier or token it ships is public. Hiding the node in the client does not protect it. Protection lives in the read node itself or in its indexer, which must reject abuse **before reading from RocksDB**.
+
+**Layers, from cheapest to most expensive:**
+
+1. **Filter by protocol.** With QUIC/iroh, each service uses its own protocol identifier (ALPN), and connections with another ALPN are rejected in the handshake, before reaching the application. Over HTTP, only the routes on the N6 allow-list are served.
+2. **Per-IP and per-key limits.** In-memory token buckets: `tower_governor` in the HTTP server or `governor` in an iroh server. In iroh, each connection is authenticated with the endpoint's key, but creating keys is free. That is why the per-key limit is combined with a per-IP limit (or per network prefix in IPv6).
+3. **Cost per request type.** A simple read costs one token; heavy ones (transaction previews, long lists) cost more or have their own limit. Unbounded endpoints stay disabled (`enable_unbounded_endpoints=false`).
+4. **Several nodes** with client failover ([10.2](#s10-2), [10.4](#s10-4)), so no single node has to absorb all the traffic.
+
+**How to check it:** in the load test of section [6.4](06-recommended-solution.md#s6-4), measure rejections per layer and the latency of legitimate clients while abusive traffic is simulated.
+
+<a id="s10-11"></a>
+
+## 10.11 Community builds for x86_64 and ARM64
+
+> [!IMPORTANT]
+> - **Is it possible?** Yes.
+> - **Difficulty:** Low.
+> - **Effort and timeline:** from days to ~2 weeks to adapt the build workflows (estimate); more if the build is to be reproducible.
+
+**Current situation (checked in `radixdlt/babylon-node`).**
+
+- The node already publishes Docker images for `linux/amd64` and `linux/arm64` (`.github/workflows/docker.yml`). The ARM64 build of the Rust part is cross-compiled (`docker/base-images/rust-builder.dockerfile` and `docker/build_scripts/cargo_build_by_platform.sh`).
+- That workflow depends on **Foundation-run runners** (`selfhosted-ubuntu-22.04-16-cores`, `docker.yml:20`) and on reusable workflows from the `radixdlt/public-iac-resuable-artifacts` repository. If the Foundation stops maintaining them, the community needs to build on its own.
+
+**Steps:**
+
+1. In a public fork, use **GitHub-hosted runners, free for public repositories**: `ubuntu-24.04` (x86_64) and `ubuntu-24.04-arm` (ARM64, 4 vCPU, generally available since August 2025). Building natively on ARM64 avoids emulation and cross-compiling RocksDB.
+2. A matrix with both architectures and the same dependencies as today (Rust, Java and clang/libclang for RocksDB). Publish binaries and images with their SHA-256 sums.
+3. **Reproducible builds:** pin toolchain and base image versions, and have two independent people build and compare hashes before publishing. That way, binaries the Foundation no longer builds can still be trusted.
+4. **Sign the artefacts** with several maintainers' keys and announce them through the same channels as node updates.
+5. Apply the same to the light indexer ([7.1](07-per-repository-changes.md#s7-1)), the history exporter ([10.8](#s10-8)) and `iroh-relay`, if it is shipped with the node.
 
 ---
 

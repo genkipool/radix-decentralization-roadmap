@@ -1,4 +1,4 @@
-[← Index](../../README.md) · [Previous: Chapter 10: step-by-step implementation guide](10-implementation-guide.md) · [Next: Chapter 12: references from other decentralised networks](12-references-other-networks.md)
+[← Index](../../README.md) · [Previous: Chapter 10: how the Gateway replacement is built: indexer, reads in the node and archive](10-implementation-guide.md) · [Next: Chapter 12: references from other decentralised networks](12-references-other-networks.md)
 
 <a id="s11"></a>
 
@@ -329,4 +329,4 @@ These are order-of-magnitude estimates for planning, not budgets:
 
 ---
 
-[← Index](../../README.md) · [Previous: Chapter 10: step-by-step implementation guide](10-implementation-guide.md) · [Next: Chapter 12: references from other decentralised networks](12-references-other-networks.md)
+[← Index](../../README.md) · [Previous: Chapter 10: how the Gateway replacement is built: indexer, reads in the node and archive](10-implementation-guide.md) · [Next: Chapter 12: references from other decentralised networks](12-references-other-networks.md)

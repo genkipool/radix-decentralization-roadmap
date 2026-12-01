@@ -1,8 +1,8 @@
-[← Index](../../README.md) · [Previous: Chapters 4-5: the six strategies evaluated and their comparison](04-05-strategies.md) · [Next: Chapter 7: concrete changes in each repository](07-per-repository-changes.md)
+[← Index](../../README.md) · [Previous: Chapters 4-5: six ways to eliminate the Gateway, compared with data](04-05-strategies.md) · [Next: Chapter 7: what must change in each repository to eliminate the Gateway](07-per-repository-changes.md)
 
 <a id="s6"></a>
 
-# 6. Recommended solution and why
+# 6. The light indexer eliminates the Gateway: cost, limits and verifiable reads
 
 > [!IMPORTANT]
 > - **Is it possible?** Yes. It is the recommended short-term solution.
@@ -346,7 +346,7 @@ flowchart TB
 1. **Batch reads in the node (N7, section [7.2](07-per-repository-changes.md#s7-2)).** An endpoint that takes several entities and returns their data read from **a single database snapshot**. RocksDB offers multi-reads (`MultiGet`, also available in the Rust `rocksdb` crate), which lower the per-key cost compared with separate reads. N7 moves from P2 to **P1**.
 2. **A cache in the indexer, invalidated by `state_version`.** The indexer knows exactly which entities change in each transaction (`entity_tx` table). A stored response stays valid until a later transaction touches that entity. Since writes are few, repeated reads can be served from the cache.
 3. **Use the aggregated reads the node already has.** For example, `/lts/state/account-all-fungible-resource-balances` returns all of an account's fungible balances in one call.
-4. **Per-request and per-IP limits** (public mode N6 and the indexer's server layers, section [10.1](10-implementation-guide.md#s10-1)), so a single client cannot exhaust the node.
+4. **Per-request and per-IP limits** (public mode N6 and the indexer's server layers, section [10.1](10-implementation-guide.md#s10-1)), so a single client cannot exhaust the node. Section [10.10](10-implementation-guide.md#s10-10) details the protection layers.
 5. **Several read nodes** with client failover ([10.2](10-implementation-guide.md#s10-2), [10.4](10-implementation-guide.md#s10-4)): if one is saturated, the client uses another.
 6. **A load test as an acceptance criterion.**
    - Replay the real traffic recorded for the conformance tests ([10.1](10-implementation-guide.md#s10-1)) against 4, 8 and 16 GB nodes, at increasing rates.
@@ -435,4 +435,4 @@ flowchart TB
 
 ---
 
-[← Index](../../README.md) · [Previous: Chapters 4-5: the six strategies evaluated and their comparison](04-05-strategies.md) · [Next: Chapter 7: concrete changes in each repository](07-per-repository-changes.md)
+[← Index](../../README.md) · [Previous: Chapters 4-5: six ways to eliminate the Gateway, compared with data](04-05-strategies.md) · [Next: Chapter 7: what must change in each repository to eliminate the Gateway](07-per-repository-changes.md)

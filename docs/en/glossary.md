@@ -16,7 +16,7 @@ Terms used in the report, briefly explained.
 | **Validator** | A full node that also takes part in consensus and signs blocks. Mainnet has about 100 active ones. |
 | **Read node** | Proposed in this report: a full node with a light indexer that serves queries from wallets, dApps and explorers. |
 | **Archive node** | A node that keeps the full history and produces verifiable snapshots for other nodes. |
-| **Light indexer (`radix-lite-indexer`)** | Proposed in this report: a process that replaces the Gateway, stores only the indexes the node lacks, and adds ~10-50 GB (estimate) to the full node. |
+| **Light indexer (`radix-lite-indexer`)** | Proposed in this report: a process that eliminates the Gateway, stores only the indexes the node lacks, and adds ~10-50 GB (estimate) to the full node. |
 | **Core API, LTS, Engine State API** | APIs offered by the node itself. LTS is the part of the Core API with long-term compatibility. The Engine State API reads the internal state of any entity. |
 | **Ledger** | The complete record of committed transactions on the network. |
 | **State version** | The sequence number of each transaction in the ledger. Mainnet is past 567 million. |

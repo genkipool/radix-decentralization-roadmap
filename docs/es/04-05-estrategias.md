@@ -1,8 +1,8 @@
-[← Índice](../../README.es.md) · [Anterior: Capítulo 3: qué ofrece hoy el nodo y qué le falta](03-que-ofrece-el-nodo.md) · [Siguiente: Capítulo 6: solución recomendada, almacenamiento, solución ideal y riesgos](06-solucion-recomendada.md)
+[← Índice](../../README.es.md) · [Anterior: Capítulo 3: qué ofrece hoy el nodo y qué le falta](03-que-ofrece-el-nodo.md) · [Siguiente: Capítulo 6: el indexador ligero elimina el Gateway: coste, límites y lecturas verificables](06-solucion-recomendada.md)
 
 <a id="s4"></a>
 
-# 4. Estrategias evaluadas
+# 4. Seis formas de eliminar el Gateway
 
 ## E1. Clientes directos contra la Core API y la Engine State API, sin tocar el nodo
 
@@ -32,7 +32,7 @@
   - La Foundation está en mantenimiento, así que depende de desarrolladores de la comunidad y de la gobernanza.
   - Plazo largo.
 
-## E3. Indexador ligero junto al nodo, que sustituye al Gateway
+## E3. Indexador ligero junto al nodo, que elimina el Gateway
 
 > [!IMPORTANT]
 > - **¿Es posible?** Sí (sin historia arbitraria del estado).
@@ -131,4 +131,4 @@ Escala de puntuación: 1 = malo, 5 = muy bueno.
 
 ---
 
-[← Índice](../../README.es.md) · [Anterior: Capítulo 3: qué ofrece hoy el nodo y qué le falta](03-que-ofrece-el-nodo.md) · [Siguiente: Capítulo 6: solución recomendada, almacenamiento, solución ideal y riesgos](06-solucion-recomendada.md)
+[← Índice](../../README.es.md) · [Anterior: Capítulo 3: qué ofrece hoy el nodo y qué le falta](03-que-ofrece-el-nodo.md) · [Siguiente: Capítulo 6: el indexador ligero elimina el Gateway: coste, límites y lecturas verificables](06-solucion-recomendada.md)

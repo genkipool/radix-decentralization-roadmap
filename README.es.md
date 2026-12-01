@@ -75,8 +75,8 @@ Una fila por tarea de cada fase de la [hoja de ruta](docs/es/08-hoja-de-ruta.md#
 |---|---|
 | Miembro de la comunidad o poseedor de XRD | El resumen, la conclusión y la reflexión final de esta página |
 | Operador de nodo o validador | [Capítulo 9: nodos más ligeros (RAM y disco) y migración de Java a Rust](docs/es/09-nodos-ligeros.md) |
-| Desarrollador de wallets, dApps o herramientas | [Capítulo 7: cambios concretos en cada repositorio](docs/es/07-cambios-por-repositorio.md) y [Capítulo 10: guía de implementación paso a paso](docs/es/10-guia-de-implementacion.md) |
-| Gobernanza (RAC, DAO) | Los próximos pasos de esta página y [Capítulo 8: hoja de ruta](docs/es/08-hoja-de-ruta.md) y [Capítulo 11: etapa final B, migración a Hyperscale](docs/es/11-evolucion-hyperscale.md) y [Capítulo 13: etapa final alternativa, Xi'an con Scrypto](docs/es/13-xian-con-scrypto.md) |
+| Desarrollador de wallets, dApps o herramientas | [Capítulo 7: qué hay que cambiar en cada repositorio para eliminar el Gateway](docs/es/07-cambios-por-repositorio.md) y [Capítulo 10: cómo se construye el sustituto del Gateway](docs/es/10-guia-de-implementacion.md) |
+| Gobernanza (RAC, DAO) | Los próximos pasos de esta página y el [Capítulo 8: qué va primero y cómo se decide](docs/es/08-hoja-de-ruta.md), con las tres etapas finales: [A · seguir mejorando Babylon](docs/es/09-nodos-ligeros.md#s9-4), [B · migrar a Hyperscale](docs/es/11-evolucion-hyperscale.md) y [C · fragmentar Babylon conservando Scrypto](docs/es/13-xian-con-scrypto.md) |
 | Quien no conozca algún término | [Glosario](docs/es/glosario.md) |
 | Quien quiera aportar correcciones, datos o ideas | La [guía de contribución](CONTRIBUTING.es.md) y la carpeta [`community/`](community/README.md) |
 
@@ -84,18 +84,20 @@ Una fila por tarea de cada fase de la [hoja de ruta](docs/es/08-hoja-de-ruta.md#
 
 - [Alcance y capítulos 1-2: situación actual, quién depende del Gateway, exploradores y Olympia](docs/es/01-02-situacion-actual.md)
 - [Capítulo 3: qué ofrece hoy el nodo y qué le falta](docs/es/03-que-ofrece-el-nodo.md)
-- [Capítulos 4-5: las seis estrategias evaluadas y su comparativa](docs/es/04-05-estrategias.md)
-- [Capítulo 6: solución recomendada, almacenamiento, solución ideal y riesgos](docs/es/06-solucion-recomendada.md)
-- [Capítulo 7: cambios concretos en cada repositorio](docs/es/07-cambios-por-repositorio.md)
-- [Capítulo 8: hoja de ruta](docs/es/08-hoja-de-ruta.md)
+- [Capítulos 4-5: seis formas de eliminar el Gateway, comparadas con datos](docs/es/04-05-estrategias.md)
+- [Capítulo 6: el indexador ligero elimina el Gateway: coste, límites y lecturas verificables](docs/es/06-solucion-recomendada.md)
+- [Capítulo 7: qué hay que cambiar en cada repositorio para eliminar el Gateway](docs/es/07-cambios-por-repositorio.md)
+- [Capítulo 8: qué va primero, fases F0–F5 y las tres etapas finales](docs/es/08-hoja-de-ruta.md)
 - [Capítulo 9: nodos más ligeros (RAM y disco) y migración de Java a Rust](docs/es/09-nodos-ligeros.md)
-- [Capítulo 10: guía de implementación paso a paso](docs/es/10-guia-de-implementacion.md)
+- [Capítulo 10: cómo se construye el sustituto del Gateway: indexador, lecturas en el nodo y archivo](docs/es/10-guia-de-implementacion.md)
 - [Capítulo 11: etapa final B, migración a Hyperscale](docs/es/11-evolucion-hyperscale.md)
 - [Capítulo 12: referencias de otras redes descentralizadas](docs/es/12-referencias-otras-redes.md)
-- [Capítulo 13: etapa final alternativa, Xi'an con Scrypto](docs/es/13-xian-con-scrypto.md)
+- [Capítulo 13: etapa final C, Xi'an con Scrypto](docs/es/13-xian-con-scrypto.md)
 - [Fuentes, metodología y preguntas abiertas](docs/es/fuentes-y-metodologia.md)
 - [Glosario](docs/es/glosario.md)
 - [Progreso · F0.1 Archivo de Olympia y explorador](docs/es/progreso-f0-1-archivo-y-explorador-olympia.md)
+
+**Las tres etapas finales:** [A · seguir mejorando Babylon (nodo en Rust)](docs/es/09-nodos-ligeros.md#s9-4) · [B · migrar a Hyperscale](docs/es/11-evolucion-hyperscale.md) · [C · fragmentar Babylon conservando Scrypto](docs/es/13-xian-con-scrypto.md). Se comparan en el [capítulo 8](docs/es/08-hoja-de-ruta.md#s8-2).
 
 ## Resumen ejecutivo
 
@@ -104,7 +106,7 @@ Una fila por tarea de cada fase de la [hoja de ruta](docs/es/08-hoja-de-ruta.md#
    - Según la Foundation, su operación está **financiada solo hasta el 31 de diciembre de 2026**, y no hay un plan público para después.
 2. **Los nodos ya resuelven directamente las operaciones más habituales** (enviar transacciones, consultar su estado, saldos, NFT, metadatos, validadores), según el código de `babylon-node`: de las 19 capacidades de la tabla de la sección [3.2](docs/es/03-que-ofrece-el-nodo.md#s3-2), 9 están cubiertas por completo y 2 en parte. Faltan, total o parcialmente, seis funciones principales (N1-N6, capítulo [3](docs/es/03-que-ofrece-el-nodo.md#s3)): el estado de las pre-autorizaciones, la ubicación de un NFT, el historial completo, la búsqueda por reglas de acceso, el estado histórico y un acceso público seguro.
 3. **Se han comparado seis estrategias.** Con los datos medidos, la más adecuada combina dos (E3 y E2), con E6 (guardar en la cadena los datos de aplicaciones concretas, como las votaciones) como complemento:
-   - **A corto plazo (E3): un indexador ligero junto a cada nodo**, que sustituye al Gateway. El Gateway deja de existir.
+   - **A corto plazo (E3): un indexador ligero junto a cada nodo**, que elimina el Gateway. El Gateway deja de existir.
      - Para que los wallets y dApps ya publicados sigan funcionando sin actualizarse, el indexador acepta las mismas peticiones que esas aplicaciones envían hoy. Solo se conserva el **formato de la API (peticiones y respuestas)**, no el software del Gateway.
      - Añadiría **unos 10-50 GB** de índices (estimación) a un nodo completo, que hoy ocupa ~493-600 GB según una medición aportada por Daffy, miembro de la comunidad. El Gateway añade **~2,5 TB** a ese mismo nodo. El coste es casi nulo para quien ya opera un nodo.
      - Un nodo de lectura **público** necesita más recursos que uno personal, según el tráfico que atienda. Se resuelve con lecturas por lotes en el nodo, una caché en el indexador y muchos nodos de lectura en lugar de uno (sección [6.4](docs/es/06-solucion-recomendada.md#s6-4)).
@@ -191,7 +193,7 @@ Es una tabla técnica: los nombres de tecnologías de otras redes (Geyser, smold
 - **Plazo:** la financiación del Gateway termina el 31 de diciembre de 2026.
 - **Financiación:** un equipo pequeño necesitaría del orden de **7-12 personas-mes** para la solución mínima viable (indexador ligero, índices para exploradores y explorador de referencia), y **21-35** para eliminar el Gateway con todas las funciones (suma de las cinco primeras filas de la tabla).
 
-**Solución recomendada a corto plazo:** el **indexador ligero junto a cada nodo (E3)**, que sustituye al Gateway, seguido de su integración en `babylon-node` (E2) y del descubrimiento en la cadena. Los datos medidos lo respaldan:
+**Solución recomendada a corto plazo:** el **indexador ligero junto a cada nodo (E3)**, que elimina el Gateway, seguido de su integración en `babylon-node` (E2) y del descubrimiento en la cadena. Los datos medidos lo respaldan:
 
 - añade ~10-50 GB (estimación) a un nodo completo de ~493-600 GB (medición aportada), frente a los ~2,5 TB que añade el Gateway;
 - su coste por operador es casi nulo (estimación), frente a los ~300-400 €/mes que estimó una propuesta comunitaria para operar el Gateway (sección [1.1](docs/es/01-02-situacion-actual.md#s1-1));
@@ -226,7 +228,7 @@ Es una tabla técnica: los nombres de tecnologías de otras redes (Geyser, smold
 - Las piezas propuestas en este informe (indexador ligero, descubrimiento en la cadena, snapshots verificados, pruebas de Merkle y la interfaz `LedgerBackend`) también son necesarias para esa migración.
 - Recomendación: que la gobernanza elija entre las tres etapas finales (FINAL A, B o C) con los datos de la etapa C0 (sección [13.10](docs/es/13-xian-con-scrypto.md#s13-10)). Hasta entonces, conviene aplicar R1-R9 y **aplazar R11**.
 
-**Etapa final alternativa: Xi'an con Scrypto** (capítulo [13](docs/es/13-xian-con-scrypto.md#s13)). **¿Es posible?** Sí, con condiciones. **Dificultad:** muy alta. **Esfuerzo:** ~150-280 personas-mes y 3-5 años (estimación).
+**Etapa final C: Xi'an con Scrypto** (capítulo [13](docs/es/13-xian-con-scrypto.md#s13)). **¿Es posible?** Sí, con condiciones. **Dificultad:** muy alta. **Esfuerzo:** ~150-280 personas-mes y 3-5 años (estimación).
 
 - Babylon evolucionaría **en su propia cadena**, mediante actualizaciones de protocolo, hasta una red fragmentada con composición atómica, **conservando Scrypto, las dApps, las direcciones y los saldos**.
 - Exige tres cambios grandes: que cada transacción declare las entidades globales que usa (con aborto determinista si toca otra), agrupar el estado por entidad global y construir un consenso fragmentado nuevo en Rust, que sustituye a R11.

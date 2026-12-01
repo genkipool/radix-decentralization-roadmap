@@ -1,4 +1,4 @@
-[← Index](../../README.md) · [Previous: Chapter 13: alternative final stage, Xi'an with Scrypto](13-xian-with-scrypto.md) · [Next: Glossary](glossary.md)
+[← Index](../../README.md) · [Previous: Chapter 13: final stage C, Xi'an with Scrypto](13-xian-with-scrypto.md) · [Next: Glossary](glossary.md)
 
 # Sources and methodology
 
@@ -46,7 +46,11 @@ These could not be measured or verified and should be resolved with data ("Data 
 - [Radix docs — Node setup (node hardware requirements)](https://docs.radixdlt.com/docs/node-setup)
 - [Radix docs — Network Gateway](https://docs.radixdlt.com/docs/network-gateway)
 - [Radix docs — Optimizing Performance](https://docs.radixdlt.com/docs/node-optimizing-performance)
-- [Community ledger snapshots (radix.live), size history](https://snapshots.radix.live/Validators-Latest/)
+- [Community ledger snapshots (radix.live), size history](https://snapshots.radix.live/Validators-Latest/) and [script for the final Olympia copy](https://snapshots.radix.live/olympia-end-snapshot.sh); the files are at `ftp://snapshots.radix.live/.archive/.OLYMPIA-END/` (accessed 4 Nov 2026)
+- iroh: [self-hosted relays (documentation)](https://docs.iroh.computer/iroh-services/relays/self-hosted), [`iroh-relay` crate](https://crates.io/crates/iroh-relay) (configuration reviewed in version 1.4.1) and [Docker image](https://hub.docker.com/r/n0computer/iroh-relay)
+- [DuckDB — PostgreSQL extension](https://duckdb.org/docs/stable/core_extensions/postgres), [DuckDB-Wasm — known issues](https://duckdb.org/docs/current/clients/wasm/known_issues) and [sql.js-httpvfs](https://github.com/phiresky/sql.js-httpvfs)
+- [Cloudflare R2 — pricing](https://developers.cloudflare.com/r2/pricing/)
+- [GitHub — arm64 hosted runners for public repositories, generally available (7 Aug 2025)](https://github.blog/changelog/2025-08-07-arm64-hosted-runners-for-public-repositories-are-now-generally-available/)
 - [PublicNode — snapshots](https://www.publicnode.com/snapshots)
 - [Radix Labs Roadmap — to Hyperscale and beyond (30 Nov 2024)](https://www.radixdlt.com/blog/radix-labs-roadmap---to-hyperscale-and-beyond)
 - [radix.wiki — Xi'an](https://radix.wiki/contents/tech/releases/radix-mainnet-xian)
@@ -77,4 +81,4 @@ These could not be measured or verified and should be resolved with data ("Data 
 
 ---
 
-[← Index](../../README.md) · [Previous: Chapter 13: alternative final stage, Xi'an with Scrypto](13-xian-with-scrypto.md) · [Next: Glossary](glossary.md)
+[← Index](../../README.md) · [Previous: Chapter 13: final stage C, Xi'an with Scrypto](13-xian-with-scrypto.md) · [Next: Glossary](glossary.md)

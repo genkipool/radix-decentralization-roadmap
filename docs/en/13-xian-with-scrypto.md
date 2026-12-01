@@ -2,7 +2,7 @@
 
 <a id="s13"></a>
 
-# 13. Alternative final stage: Xi'an with Scrypto, without migrating to Hyperscale
+# 13. Final stage C: Xi'an with Scrypto, without migrating to Hyperscale
 
 > [!IMPORTANT]
 > - **Is it possible?** Yes, with conditions. The Radix Engine must be changed so that each transaction declares the global entities it uses, the data that almost every transaction touches today must be redesigned, and a new sharded consensus must be built. The final capacity is not proven for Scrypto: it has to be measured.

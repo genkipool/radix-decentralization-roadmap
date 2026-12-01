@@ -75,8 +75,8 @@ One row per task of each phase of the [roadmap](docs/en/08-roadmap.md#s8-1). Onl
 |---|---|
 | A community member or XRD holder | The summary, the conclusion and the final reflection on this page |
 | A node operator or validator | [Chapter 9: lighter nodes (RAM and disk) and the Java to Rust migration](docs/en/09-lighter-nodes.md) |
-| A wallet, dApp or tooling developer | [Chapter 7: concrete changes in each repository](docs/en/07-per-repository-changes.md) and [Chapter 10: step-by-step implementation guide](docs/en/10-implementation-guide.md) |
-| Governance (RAC, DAO) | The next steps on this page and [Chapter 8: roadmap](docs/en/08-roadmap.md) and [Chapter 11: final stage B, migration to Hyperscale](docs/en/11-hyperscale-evolution.md) and [Chapter 13: alternative final stage, Xi'an with Scrypto](docs/en/13-xian-with-scrypto.md) |
+| A wallet, dApp or tooling developer | [Chapter 7: what must change in each repository to eliminate the Gateway](docs/en/07-per-repository-changes.md) and [Chapter 10: how the Gateway replacement is built](docs/en/10-implementation-guide.md) |
+| Governance (RAC, DAO) | The next steps on this page and [Chapter 8: what comes first and how the decision is made](docs/en/08-roadmap.md), with the three final stages: [A · keep improving Babylon](docs/en/09-lighter-nodes.md#s9-4), [B · migrate to Hyperscale](docs/en/11-hyperscale-evolution.md) and [C · shard Babylon while keeping Scrypto](docs/en/13-xian-with-scrypto.md) |
 | Anyone unsure about a term | [Glossary](docs/en/glossary.md) |
 | Anyone wanting to contribute corrections, data or ideas | The [contribution guide](CONTRIBUTING.md) and the [`community/`](community/README.md) folder |
 
@@ -84,18 +84,20 @@ One row per task of each phase of the [roadmap](docs/en/08-roadmap.md#s8-1). Onl
 
 - [Scope and chapters 1-2: current situation, who depends on the Gateway, explorers and Olympia](docs/en/01-02-current-situation.md)
 - [Chapter 3: what the node offers today and what it lacks](docs/en/03-what-the-node-offers.md)
-- [Chapters 4-5: the six strategies evaluated and their comparison](docs/en/04-05-strategies.md)
-- [Chapter 6: recommended solution, storage, ideal solution and risks](docs/en/06-recommended-solution.md)
-- [Chapter 7: concrete changes in each repository](docs/en/07-per-repository-changes.md)
-- [Chapter 8: roadmap](docs/en/08-roadmap.md)
+- [Chapters 4-5: six ways to eliminate the Gateway, compared with data](docs/en/04-05-strategies.md)
+- [Chapter 6: the light indexer eliminates the Gateway: cost, limits and verifiable reads](docs/en/06-recommended-solution.md)
+- [Chapter 7: what must change in each repository to eliminate the Gateway](docs/en/07-per-repository-changes.md)
+- [Chapter 8: what comes first, phases F0-F5 and the three final stages](docs/en/08-roadmap.md)
 - [Chapter 9: lighter nodes (RAM and disk) and the Java to Rust migration](docs/en/09-lighter-nodes.md)
-- [Chapter 10: step-by-step implementation guide](docs/en/10-implementation-guide.md)
+- [Chapter 10: how the Gateway replacement is built: indexer, reads in the node and archive](docs/en/10-implementation-guide.md)
 - [Chapter 11: final stage B, migration to Hyperscale](docs/en/11-hyperscale-evolution.md)
 - [Chapter 12: references from other decentralised networks](docs/en/12-references-other-networks.md)
-- [Chapter 13: alternative final stage, Xi'an with Scrypto](docs/en/13-xian-with-scrypto.md)
+- [Chapter 13: final stage C, Xi'an with Scrypto](docs/en/13-xian-with-scrypto.md)
 - [Sources, methodology and open questions](docs/en/sources-and-methodology.md)
 - [Glossary](docs/en/glossary.md)
 - [Progress · F0.1 Olympia archive and explorer](docs/en/progress-f0-1-olympia-archive-and-explorer.md)
+
+**The three final stages:** [A · keep improving Babylon (node in Rust)](docs/en/09-lighter-nodes.md#s9-4) · [B · migrate to Hyperscale](docs/en/11-hyperscale-evolution.md) · [C · shard Babylon while keeping Scrypto](docs/en/13-xian-with-scrypto.md). They are compared in [chapter 8](docs/en/08-roadmap.md#s8-2).
 
 ## Executive summary
 
@@ -104,7 +106,7 @@ One row per task of each phase of the [roadmap](docs/en/08-roadmap.md#s8-1). Onl
    - According to the Foundation, its operation is **funded only until 31 December 2026**, and there is no public plan for afterwards.
 2. **Nodes already handle the most common operations directly** (submitting transactions, checking their status, balances, NFTs, metadata, validators), according to the `babylon-node` code: of the 19 capabilities in the table in section [3.2](docs/en/03-what-the-node-offers.md#s3-2), 9 are fully covered and 2 partly. Six main functions are missing, fully or partly (N1-N6, chapter [3](docs/en/03-what-the-node-offers.md#s3)): pre-authorisation status, the location of an NFT, full history, lookup by access rules, historical state and safe public access.
 3. **Six strategies were compared.** Based on the measured data, the most suitable combines two (E3 and E2), with E6 (keeping specific applications' data on ledger, such as votes) as a complement:
-   - **Short term (E3): a light indexer next to each node**, which replaces the Gateway. The Gateway ceases to exist.
+   - **Short term (E3): a light indexer next to each node**, which eliminates the Gateway. The Gateway ceases to exist.
      - So that already-released wallets and dApps keep working without an update, the indexer accepts the same requests those applications send today. Only the **API format (requests and responses)** is kept, not the Gateway software.
      - It would add **about 10-50 GB** of indexes (estimate) to a full node, which today takes ~493-600 GB according to a measurement contributed by Daffy, a community member. The Gateway adds **~2.5 TB** to that same node. The cost is almost nil for anyone who already runs a node.
      - A **public** read node needs more resources than a personal one, depending on the traffic it serves. This is handled with batch reads in the node, a cache in the indexer and many read nodes instead of one (section [6.4](docs/en/06-recommended-solution.md#s6-4)).
@@ -191,7 +193,7 @@ This is a technical table: the names of technologies from other networks (Geyser
 - **Timeline:** Gateway funding ends on 31 December 2026.
 - **Funding:** a small team would need roughly **7-12 person-months** for the minimum viable solution (light indexer, explorer indexes and reference explorer), and **21-35** to remove the Gateway with every feature (the sum of the first five rows of the table).
 
-**Recommended short-term solution:** the **light indexer next to each node (E3)**, which replaces the Gateway, followed by integrating it into `babylon-node` (E2) and on-ledger discovery. The measured data supports it:
+**Recommended short-term solution:** the **light indexer next to each node (E3)**, which eliminates the Gateway, followed by integrating it into `babylon-node` (E2) and on-ledger discovery. The measured data supports it:
 
 - it adds ~10-50 GB (estimate) to a ~493-600 GB full node (contributed measurement), versus the ~2.5 TB the Gateway adds;
 - its cost per operator is close to zero (estimate), versus the ~€300-400/month a community proposal estimated for running the Gateway (section [1.1](docs/en/01-02-current-situation.md#s1-1));
@@ -226,7 +228,7 @@ This is a technical table: the names of technologies from other networks (Geyser
 - The pieces proposed in this report (light indexer, on-ledger discovery, verified snapshots, Merkle proofs and the `LedgerBackend` interface) are also needed for that migration.
 - Recommendation: governance should choose between the three final stages (FINAL A, B or C) with the data from stage C0 (section [13.10](docs/en/13-xian-with-scrypto.md#s13-10)). Until then, apply R1-R9 and **postpone R11**.
 
-**Alternative final stage: Xi'an with Scrypto** (chapter [13](docs/en/13-xian-with-scrypto.md#s13)). **Is it possible?** Yes, with conditions. **Difficulty:** very high. **Effort:** ~150-280 person-months and 3-5 years (estimate).
+**Final stage C: Xi'an with Scrypto** (chapter [13](docs/en/13-xian-with-scrypto.md#s13)). **Is it possible?** Yes, with conditions. **Difficulty:** very high. **Effort:** ~150-280 person-months and 3-5 years (estimate).
 
 - Babylon would evolve **on its own ledger**, through protocol updates, into a sharded network with atomic composability, **keeping Scrypto, dApps, addresses and balances**.
 - It requires three large changes: each transaction declares the global entities it uses (with a deterministic abort if it touches another), state is grouped by global entity, and a new sharded consensus is built in Rust, replacing R11.

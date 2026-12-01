@@ -1,4 +1,4 @@
-[← Índice](../../README.es.md) · [Anterior: Alcance y capítulos 1-2: situación actual, quién depende del Gateway, exploradores y Olympia](01-02-situacion-actual.md) · [Siguiente: Capítulos 4-5: las seis estrategias evaluadas y su comparativa](04-05-estrategias.md)
+[← Índice](../../README.es.md) · [Anterior: Alcance y capítulos 1-2: situación actual, quién depende del Gateway, exploradores y Olympia](01-02-situacion-actual.md) · [Siguiente: Capítulos 4-5: seis formas de eliminar el Gateway, comparadas con datos](04-05-estrategias.md)
 
 <a id="s3"></a>
 
@@ -64,4 +64,4 @@
 
 ---
 
-[← Índice](../../README.es.md) · [Anterior: Alcance y capítulos 1-2: situación actual, quién depende del Gateway, exploradores y Olympia](01-02-situacion-actual.md) · [Siguiente: Capítulos 4-5: las seis estrategias evaluadas y su comparativa](04-05-estrategias.md)
+[← Índice](../../README.es.md) · [Anterior: Alcance y capítulos 1-2: situación actual, quién depende del Gateway, exploradores y Olympia](01-02-situacion-actual.md) · [Siguiente: Capítulos 4-5: seis formas de eliminar el Gateway, comparadas con datos](04-05-estrategias.md)

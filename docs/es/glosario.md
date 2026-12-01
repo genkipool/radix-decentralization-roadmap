@@ -16,7 +16,7 @@ Términos usados en el informe, explicados de forma breve.
 | **Validador** | Nodo completo que además participa en el consenso y firma los bloques. Mainnet tiene unos 100 activos. |
 | **Nodo de lectura** | Propuesta de este informe: nodo completo con un indexador ligero, que atiende las consultas de wallets, dApps y exploradores. |
 | **Nodo de archivo** | Nodo que conserva todo el historial y genera snapshots verificables para otros nodos. |
-| **Indexador ligero (`radix-lite-indexer`)** | Propuesta de este informe: proceso que sustituye al Gateway, guarda solo los índices que el nodo no tiene y añade ~10-50 GB (estimación) al nodo completo. |
+| **Indexador ligero (`radix-lite-indexer`)** | Propuesta de este informe: proceso que elimina el Gateway, guarda solo los índices que el nodo no tiene y añade ~10-50 GB (estimación) al nodo completo. |
 | **Core API, LTS, Engine State API** | APIs que ofrece el propio nodo. La LTS es la parte de la Core API con compatibilidad a largo plazo. La Engine State API permite leer el estado interno de cualquier entidad. |
 | **Ledger** | El registro completo de transacciones confirmadas de la red. |
 | **Versión de estado (*state version*)** | Número de orden de cada transacción en el ledger. Mainnet supera los 567 millones. |

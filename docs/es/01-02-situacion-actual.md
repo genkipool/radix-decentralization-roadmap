@@ -238,6 +238,11 @@ Radix tuvo una red anterior, **Olympia**, que se migró a Babylon el 28-sep-2023
    - Lo usan `olympia-wallet` (`src/helpers/network.ts:14-39`) y el explorador de Olympia (`radixdlt/explorer`).
    - Es **otro servicio central**, y no aparece en las listas de servicios de la transición publicadas por la Foundation que se han revisado.
    - Si se apaga, el historial público de Olympia (auditorías, impuestos, investigación) **se pierde**, salvo que alguien conserve una copia de la base de datos de un nodo o del Gateway de Olympia.
+   - **Existe una copia comunitaria de la base de datos del nodo de Olympia al cierre de la red**, en el servidor FTP de `snapshots.radix.live`, carpeta `.archive/.OLYMPIA-END/` (fechada el 9-sep-2025):
+     - `RADIXDB-api.tar.zst`, de 102 299 151 399 bytes (~95 GiB), con los índices de la API del nodo;
+     - `RADIXDB-no-api.tar.zst`, de 63 360 324 112 bytes (~59 GiB), la de un validador, sin esos índices.
+   - El script publicado para descargarla (`olympia-end-snapshot.sh`) apunta a una ruta que ya no funciona por FTP, y el servidor no publica hashes de estos ficheros. Hay que calcularlos, sellarlos y replicar la copia (sección [10.5](10-guia-de-implementacion.md#s10-5)), porque hoy depende de un único operador.
+   - Es la base de datos del **nodo**, no la del Gateway: para consultar el historial por cuenta hay que leerla con el software del nodo de Olympia y exportar las transacciones.
    - **Ventaja:** está congelado y ya no cambia, así que no necesita indexador. Basta un **archivo único y verificable**:
      - exportar el ledger de Olympia (base de datos del nodo o volcado del Gateway de Olympia);
      - publicarlo con su hash en almacenamiento distribuido (IPFS, BitTorrent o Arweave);

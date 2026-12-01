@@ -1,4 +1,4 @@
-[← Index](../../README.md) · [Chapter 8: roadmap](08-roadmap.md) · [Section 10.5: verifiable Olympia archive](10-implementation-guide.md#s10-5)
+[← Index](../../README.md) · [Chapter 8: what comes first, phases F0-F5 and the three final stages](08-roadmap.md) · [Section 10.5: verifiable Olympia archive](10-implementation-guide.md#s10-5)
 
 <a id="f0-1"></a>
 
@@ -290,4 +290,4 @@ All three examples were run against the published archive, and each query takes 
 
 ---
 
-[← Index](../../README.md) · [Chapter 8: roadmap](08-roadmap.md) · [Section 10.5: verifiable Olympia archive](10-implementation-guide.md#s10-5)
+[← Index](../../README.md) · [Chapter 8: what comes first, phases F0-F5 and the three final stages](08-roadmap.md) · [Section 10.5: verifiable Olympia archive](10-implementation-guide.md#s10-5)

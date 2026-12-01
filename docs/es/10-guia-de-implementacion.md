@@ -2,7 +2,7 @@
 
 <a id="s10"></a>
 
-# 10. Guía de implementación paso a paso
+# 10. Cómo se construye el sustituto del Gateway: indexador, lecturas en el nodo y archivo
 
 Las secciones de este capítulo heredan la valoración (¿es posible?, dificultad y esfuerzo) de lo que implementan:
 
@@ -317,15 +317,28 @@ const rola = Rola({
 > **Estado (8-nov-2026):** completada salvo el sellado con varias firmas y las réplicas en IPFS, BitTorrent y Arweave. El archivo está en Hugging Face y archive.org, funciona en un explorador y se ha verificado contra la génesis de Babylon. Todo el detalle, paso a paso, en el [informe de progreso F0.1](progreso-f0-1-archivo-y-explorador-olympia.md).
 
 1. **Obtener los datos.** Pedir a la Foundation, o a cualquier operador que la conserve, una copia de la base de datos de un nodo de Olympia o de su Gateway (`olympia-gateway.radixdlt.com`, versión 337 759 839). Como alternativa, recorrer sus endpoints de transacciones por cuenta para todas las cuentas mientras siga activo.
+
+1. **Obtener los datos.** Hay tres fuentes posibles, de mejor a peor:
+   - **La base de datos del Gateway de Olympia** (PostgreSQL), si la Foundation o un operador la conserva. Ya tiene las transacciones indexadas por cuenta, token y validador, y basta exportarla.
+   - **La base de datos de un nodo de Olympia al final de la red**, que existe en `snapshots.radix.live` (FTP, `.archive/.OLYMPIA-END/RADIXDB-api.tar.zst`, ~95 GiB, con índices de API; sección [2.2](01-02-situacion-actual.md#s2-2)). Para extraer de ella las transacciones hay que leerla con el software del nodo de Olympia (`radixdlt/olympia-node`, archivado), en una sola pasada, y calcular su hash antes de nada.
+   - **Recorrer los endpoints de transacciones por cuenta** de `olympia-gateway.radixdlt.com` (versión 337 759 839) para todas las cuentas. El 4-nov-2026 seguía respondiendo, pero puede apagarse en cualquier momento.
+
+   En los tres casos, contrastar el resultado con el Gateway de Olympia mientras exista: la versión final (337 759 839) y muestras de cuentas y transacciones deben coincidir.
 2. **Exportar.**
    - Transacciones en orden, en ficheros JSON Lines o Parquet por bloques de versiones.
    - Un **índice estático por dirección**: `rdx1…` → lista de bloques y posiciones.
    - Un fichero que relacione cada dirección de Olympia con su cuenta de Babylon.
+   - **Herramienta sugerida:** DuckDB lee una base de datos PostgreSQL directamente (extensión `postgres`) y escribe Parquet comprimido con zstd (`COPY … TO 'fichero.parquet' (FORMAT parquet, COMPRESSION zstd)`). Conviene ordenar cada tabla por su clave de búsqueda (dirección, hash de transacción, token, validador, versión), para que cada consulta lea pocos bloques. El tamaño final hay que medirlo; no hay una cifra publicada.
 3. **Sellar.**
    - Calcular un árbol de Merkle sobre los ficheros y publicar la raíz.
    - Que **varias personas independientes** firmen la raíz y la publiquen, por ejemplo en RadixTalk y en una transacción de Babylon con un mensaje.
 4. **Publicar** en IPFS (con varios servicios de *pinning* independientes), BitTorrent y, si es posible, Arweave.
 5. **Integrar** en el explorador de referencia y en `olympia-wallet`: leer el índice estático y descargar solo los bloques necesarios.
+6. **Servir el archivo sin un servidor de base de datos.** Como el archivo no cambia, basta un almacenamiento de ficheros que admita peticiones HTTP con rango (`Range`):
+   - El navegador consulta los ficheros directamente con **DuckDB-Wasm** (Parquet) o con **sql.js-httpvfs** (SQLite con índices). Ambos descargan solo las partes del fichero que necesita cada consulta, no el archivo entero.
+   - **Requisitos y límites conocidos:** el almacenamiento debe enviar las cabeceras CORS para `GET` y `HEAD`. La documentación de DuckDB-Wasm advierte que las peticiones con rango pueden fallar en Firefox y con algunas URL prefirmadas de S3, y que entonces se descarga el fichero entero. Hay que probarlo con los navegadores de destino.
+   - **Alojamiento:** cualquier almacenamiento compatible con S3 o servidor de ficheros estáticos. Por ejemplo, la capa gratuita de Cloudflare R2 incluye 10 GB-mes de almacenamiento y no cobra la descarga de datos (condiciones publicadas en nov-2026; hay que comprobarlas antes de usarla). Un solo proveedor sería otra dependencia central; se evita con varias copias (IPFS, BitTorrent, otros S3) y con el hash sellado en el paso 3, que permite verificar cualquier espejo.
+   - **Compatibilidad:** si `olympia-wallet` o el explorador de Olympia deben seguir funcionando sin cambios, una función pequeña puede responder a las rutas del Gateway de Olympia que usan, leyendo los mismos ficheros. Para aceptar también una cuenta de Babylon (`account_rdx16…`), hay que tener en cuenta que su dirección es un hash de la clave pública y no se puede convertir directamente a `rdx1…`. Solo se puede si la cuenta ha firmado alguna transacción en Babylon: de esa firma secp256k1 se recupera la clave pública, y de la clave, la dirección de Olympia.
 
 <a id="s10-6"></a>
 
@@ -398,6 +411,92 @@ La ventana del árbol de estado ya conserva las versiones recientes (`state_hash
 - se publica el tamaño medido por época.
 
 **Después:** añadir los recibos en forma canónica cuando exista N10, llevar el exportador dentro del nodo y conectar la regla de recibos con la poda de R8.
+
+<a id="s10-9"></a>
+
+## 10.9 Relés iroh propios para Radix Connect y los nodos de lectura
+
+> [!IMPORTANT]
+> - **¿Es posible?** Sí. `iroh-relay` es de código abierto y se aloja como cualquier servicio, y `radix-connect-iroh` ya admite un relé propio.
+> - **Dificultad:** Baja.
+> - **Esfuerzo y plazo:** días por relé; ~1 persona-mes para admitir varios relés en los clientes y anunciarlos en la cadena (estimación).
+
+**Qué hace un relé.** En iroh, el relé ayuda a dos extremos a encontrarse y a abrir una conexión directa entre ellos, y reenvía el tráfico cuando la conexión directa no es posible. El tráfico va cifrado de extremo a extremo, así que el relé no puede leerlo. Por defecto, los clientes usan los relés públicos de n0 (`RelayMode::Default`), que son otra dependencia central. Los datos de esta sección corresponden a `iroh-relay` 1.4.1, la versión de iroh que usa `radix-connect-iroh`.
+
+**Pasos:**
+
+1. **Instalar.** El binario está en el crate `iroh-relay` y necesita la característica `server` (`cargo install iroh-relay --features server`). También hay una imagen oficial, `n0computer/iroh-relay`. Conviene usar la misma versión que la biblioteca iroh de los clientes.
+2. **Configurar** con un fichero TOML. Ejemplo con los campos de la versión 1.4.1:
+
+   ```toml
+   enable_relay = true
+   http_bind_addr = "[::]:80"
+   enable_quic_addr_discovery = true   # UDP 7842 por defecto; necesita TLS
+   enable_metrics = false              # o proteger el puerto 9090
+
+   [tls]
+   hostname = "relay.ejemplo.org"
+   cert_mode = "LetsEncrypt"           # certificado automático; o "Manual"
+   contact = "operador@ejemplo.org"
+   cert_dir = "/var/lib/iroh-relay/certs"
+
+   [limits]
+   accept_conn_limit = 50.0            # conexiones nuevas por segundo
+   accept_conn_burst = 100
+   ```
+
+   - Puertos: 80/TCP (HTTP y validación de Let's Encrypt), 443/TCP (HTTPS) y 7842/UDP (descubrimiento de direcciones por QUIC).
+   - Para pruebas locales, `iroh-relay --dev` arranca sin TLS en el puerto 3340.
+   - `[limits.client.rx]` limita además los bytes por segundo que acepta de cada cliente (`bytes_per_second`, `max_burst_bytes`).
+3. **Arrancar** con `iroh-relay --config-path relay.toml`, como servicio del sistema o en un contenedor con el fichero montado.
+4. **Decidir el acceso** (campo `access`): `everyone` (por defecto), una lista `allowlist` o `denylist` de identificadores de extremo, `shared_token`, o `http`, que pregunta a un servicio propio por cada conexión.
+   - Un token incluido en un wallet de código abierto **no es secreto**. Sirve para relés privados entre operadores, no para restringir un relé público. Un relé público se protege con `limits`.
+5. **Usarlo en los clientes** con `RelayMode::Custom(RelayMap::from_iter([...]))`, como ya hace `radix-connect-iroh` con un relé (`crates/radix-connect-iroh/src/session/endpoint.rs:70`).
+   - Con varios relés de operadores distintos, cada extremo usa el más cercano y pasa a otro si uno falla. La documentación de iroh recomienda al menos dos relés en regiones distintas.
+6. **Anunciarlos en la cadena**, con el mismo mecanismo que los nodos de lectura (metadatos `api_endpoints` del validador, sección [10.2](#s10-2)), para que los clientes no dependan de una lista fija.
+7. **Dónde alojarlo.** El relé no guarda estado del ledger, así que puede ir en el mismo servidor que un nodo o en una máquina aparte. Su consumo depende del tráfico que reenvía, y hay que medirlo. También se puede incrustar en un binario Rust propio, con la biblioteca `iroh-relay` y la característica `server`.
+
+<a id="s10-10"></a>
+
+## 10.10 Protección de un nodo de lectura público frente al abuso
+
+> [!IMPORTANT]
+> - **¿Es posible?** Sí. Son técnicas conocidas en servidores web y en otras redes.
+> - **Dificultad:** Media.
+> - **Esfuerzo y plazo:** ~1-2 personas-mes, junto al modo público N6 y la prueba de carga de la sección [6.4](06-solucion-recomendada.md#s6-4) (estimación).
+
+**Principio.** El código de los wallets es abierto, así que cualquier dirección, identificador o token que lleven es público. Ocultar el nodo en el cliente no lo protege. La protección está en el propio nodo de lectura o en su indexador, que debe rechazar lo abusivo **antes de leer de RocksDB**.
+
+**Capas, de la más barata a la más cara:**
+
+1. **Filtrar por protocolo.** Con QUIC/iroh, cada servicio usa su propio identificador de protocolo (ALPN), y las conexiones con otro ALPN se rechazan en el saludo, antes de llegar a la aplicación. En HTTP, solo se sirven las rutas de la lista blanca de N6.
+2. **Límites por IP y por clave.** Cubetas de fichas (*token bucket*) en memoria: `tower_governor` en el servidor HTTP o `governor` en un servidor iroh. En iroh, cada conexión se autentica con la clave del extremo, pero crear claves es gratis. Por eso el límite por clave se combina con el límite por IP (o por prefijo de red en IPv6).
+3. **Coste por tipo de petición.** Una lectura sencilla gasta una ficha; las pesadas (vista previa de transacciones, listas largas) gastan más o tienen su propio límite. Los endpoints no acotados siguen desactivados (`enable_unbounded_endpoints=false`).
+4. **Varios nodos** con conmutación por error en los clientes ([10.2](#s10-2), [10.4](#s10-4)), para que ningún nodo tenga que absorber todo el tráfico.
+
+**Cómo comprobarlo:** en la prueba de carga de la sección [6.4](06-solucion-recomendada.md#s6-4), medir los rechazos de cada capa y la latencia de los clientes legítimos mientras se simula tráfico abusivo.
+
+<a id="s10-11"></a>
+
+## 10.11 Compilación comunitaria para x86_64 y ARM64
+
+> [!IMPORTANT]
+> - **¿Es posible?** Sí.
+> - **Dificultad:** Baja.
+> - **Esfuerzo y plazo:** de días a ~2 semanas para adaptar los flujos de compilación (estimación); más si se busca que la compilación sea reproducible.
+
+**Situación (comprobada en `radixdlt/babylon-node`).**
+
+- El nodo ya publica imágenes Docker para `linux/amd64` y `linux/arm64` (`.github/workflows/docker.yml`). La versión ARM64 de la parte en Rust se compila de forma cruzada (`docker/base-images/rust-builder.dockerfile` y `docker/build_scripts/cargo_build_by_platform.sh`).
+- Ese flujo depende de **ejecutores propios de la Foundation** (`selfhosted-ubuntu-22.04-16-cores`, `docker.yml:20`) y de flujos reutilizables del repositorio `radixdlt/public-iac-resuable-artifacts`. Si la Foundation deja de mantenerlos, la comunidad necesita compilar por su cuenta.
+
+**Pasos:**
+
+1. En un fork público, usar los **ejecutores alojados de GitHub, gratuitos en repositorios públicos**: `ubuntu-24.04` (x86_64) y `ubuntu-24.04-arm` (ARM64, de 4 vCPU, disponible de forma general desde agosto de 2025). Compilar en nativo en ARM64 evita la emulación y la compilación cruzada de RocksDB.
+2. Una matriz con las dos arquitecturas y las mismas dependencias que hoy (Rust, Java y clang/libclang para RocksDB). Publicar binarios e imágenes con sus sumas SHA-256.
+3. **Compilación reproducible:** fijar las versiones del toolchain y de las imágenes base, y que dos personas independientes compilen y comparen los hashes antes de publicar. Así se puede confiar en binarios que ya no compila la Foundation.
+4. **Firmar los artefactos** con las claves de varios mantenedores y anunciarlos por los mismos canales que las actualizaciones del nodo.
+5. Aplicar lo mismo al indexador ligero ([7.1](07-cambios-por-repositorio.md#s7-1)), al exportador de historial ([10.8](#s10-8)) y a `iroh-relay`, si se distribuye junto al nodo.
 
 ---
 
