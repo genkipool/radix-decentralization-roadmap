@@ -17,9 +17,9 @@ gantt
     axisFormat %b %Y
     section Urgente
     Archivo de Olympia                       :done, 2026-11-05, 4d
-    Prototipo del indexador ligero           :crit, 2026-11-05, 55d
-    Medir disco y RAM; R1-R2 RocksDB y perfil 4 GB :crit, 2026-11-10, 50d
-    Experimento de exportación de historial  :2026-11-15, 45d
+    Prototipo del indexador ligero           :done, 2026-11-05, 55d
+    Medir disco y RAM; R1-R2 RocksDB y perfil 4 GB :done, 2026-11-10, 50d
+    Experimento de exportación de historial  :done, 2026-11-15, 45d
     Fin de la financiación del Gateway       :milestone, 2026-12-31, 0d
     section Paridad
     Índices completos y exploradores         :2027-01-01, 60d
@@ -76,11 +76,17 @@ La confusión habitual es tratar A como si fuera una fase anterior a la decisió
 1. **Archivo de Olympia** ([10.5](10-guia-de-implementacion.md#s10-5)): obtener una copia, exportar, sellar con varias firmas y publicar en IPFS, BitTorrent y Arweave.
    - **Estado: completada el 8-nov-2026** (copia, export, publicación en Hugging Face y archive.org, explorador y verificación contra la génesis de Babylon). El sellado con varias firmas y las réplicas en IPFS, BitTorrent y Arweave quedan fuera, por decisión del responsable. Detalle en el [informe de progreso](progreso-f0-1-archivo-y-explorador-olympia.md).
 2. **Grabar el Gateway público:** peticiones y respuestas reales de las rutas del capítulo [2](01-02-situacion-actual.md#s2), con direcciones variadas, para las pruebas de conformidad ([10.1](10-guia-de-implementacion.md#s10-1)). Solo es posible mientras siga activo.
+   - **Estado: completada el 7-dic-2026** (4 874 peticiones de mainnet y 4 982 de Stokenet grabadas en 32/36 rutas; 5 073 reenviadas en vivo en F3). Detalle en el [informe de progreso](progreso-f0-2-a-f0-7-mediciones-r1-r2-y-radixd.md#f0-2).
 3. **Medir:** tamaño por column family (`raw_db_size`) y RAM real de un nodo de mainnet, confirmando la medición aportada (~493 GB).
+   - **Estado: completada el 7-dic-2026** (`v1.4.0.0` oficial en mainnet, ~575 M de versiones: 817,8-818,6 GB con índices / 659,2 GB sin índices, 22,1-22,4 GiB RSS con índices / 17,8 GiB sin índices, desglose por CF y rendimiento Core API). Detalle en el [informe de progreso](progreso-f0-2-a-f0-7-mediciones-r1-r2-y-radixd.md#f0-3).
 4. **R1 y R2 en Stokenet:** límites de memoria de RocksDB y perfil de 4 GB, con prueba prolongada.
+   - **Estado: completada el 22-dic-2026** en Stokenet y mainnet (R1 con [`linuxx5046/babylon-rocksdb-tuning`](https://github.com/linuxx5046/babylon-rocksdb-tuning): mainnet 818,6 → 325,1 GB, −60 %; Stokenet 34,91 → 20,44 GB, −41 %; R2: mainnet 2,91-2,96 GiB en 24 h, Stokenet 4,05 GiB de media en 7 días bajo `memory.max` de 4,5 GiB). Detalle en el [informe de progreso](progreso-f0-2-a-f0-7-mediciones-r1-r2-y-radixd.md#f0-4).
 5. **Prototipo de `radix-lite-indexer`** con el subconjunto crítico: estado, envío con reenvío, simulación, saldos, NFT, metadatos, subintents y validadores ([10.1](10-guia-de-implementacion.md#s10-1)).
+   - **Estado: completada el 28-dic-2026** (superado: índice integrado completo en `radixd` de 2-3 GB en mainnet, las 36 rutas de la Gateway API, 5 050/5 073 respuestas idénticas frente al Gateway oficial en vivo, validado con Radix Wallet Android y `radix-community`). Detalle en el [informe de progreso](progreso-f0-5-f1-1-f1-3-f1-4-indexador-y-api-radixd.md#f0-5).
 6. **Perfil en `babylon-nodecli`** para desplegar nodo e indexador juntos.
+   - **Estado: completada el 22-dic-2026** (unificado en `radixd` / `radix-cli` con `radixd.toml`, `import`, snapshots verificados, vuelta atrás automática en actualizaciones fallidas y unidad systemd endurecida). Detalle en el [informe de progreso](progreso-f0-2-a-f0-7-mediciones-r1-r2-y-radixd.md#f0-6).
 7. **Experimento de historial** ([10.8](10-guia-de-implementacion.md#s10-8)): dos exportadores junto a dos nodos, comprobando que sus segmentos son idénticos.
+   - **Estado: completada el 30-dic-2026** (determinismo verificado criptográficamente contra pruebas de época firmadas y byte a byte con N10a en Stokenet y época 364 877 de mainnet con 0 bytes de diferencia; prototipo Parquet de 40 M de versiones en Stokenet = 9,0 GB; `export run` completo de mainnet de 580 771 405 tx = 157,6 GB; la comparación de réplicas entre dos operadores pasa a F1.8). Detalle en el [informe de progreso](progreso-f0-2-a-f0-7-mediciones-r1-r2-y-radixd.md#f0-7).
 
 **Entregables:** archivo de Olympia sellado y replicado; prototipo publicado; mediciones publicadas; informe del experimento de historial.
 **Criterio de éxito:** los wallets Android e iOS, la RDT y ROLA funcionan en Stokenet y mainnet apuntando al prototipo, y las pruebas de conformidad del subconjunto crítico pasan.
@@ -90,9 +96,12 @@ La confusión habitual es tratar A como si fuera una fase anterior a la decisió
 **Objetivo:** cubrir todo lo que usan los clientes y los exploradores, con varios operadores independientes.
 
 1. Índices de historial, ubicación de NFT, reglas de rol, lockers y emisiones (índices a-g, sección [7.1](07-cambios-por-repositorio.md#s7-1)).
+   - **Estado: completada el 28-dic-2026** en `radixd` (las 36 rutas de la Gateway API; ventana reciente de 8 M de versiones en el índice mientras F4 conecta el historial antiguo en Parquet). Detalle en el [informe de progreso](progreso-f0-5-f1-1-f1-3-f1-4-indexador-y-api-radixd.md#f1-1).
 2. Índices para exploradores: titulares, estadísticas y búsqueda (h-j) y primera versión de `radix-explorer`.
 3. Reenvío de transacciones y modo público con límites ([10.1](10-guia-de-implementacion.md#s10-1)).
+   - **Estado: completada el 28-dic-2026** en `radixd` (5 reintentos durante 2,5 min; `public_http` con presupuestos por cliente y red, `429`/`503` + `Retry-After` y recarga de TLS). Detalle en el [informe de progreso](progreso-f0-5-f1-1-f1-3-f1-4-indexador-y-api-radixd.md#f1-3).
 4. Caché del indexador y **prueba de carga** de un nodo de lectura público ([6.4](06-solucion-recomendada.md#s6-4)).
+   - **Estado: completada el 28-dic-2026** en `radixd` (cachés compartidas, 384 pet./s en detalles de 20 entidades, 8 235 pet./s en claves KVS, prueba de abuso de 9 horas en mainnet desde 256 redes con mediana de 1-11 ms para clientes normales). Detalle en el [informe de progreso](progreso-f0-5-f1-1-f1-3-f1-4-indexador-y-api-radixd.md#f1-4).
 5. Snapshots de índices, para que un operador nuevo no tenga que indexar desde la génesis.
 6. R3-R4 en `babylon-node`: validadores sin índices de API y recibos sin valores previos ([9.4](09-nodos-ligeros.md#s9-4)).
 7. Convención `api_endpoints` en los metadatos de los validadores ([10.2](10-guia-de-implementacion.md#s10-2)).

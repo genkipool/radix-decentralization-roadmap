@@ -122,6 +122,13 @@ Unos 555 de los ~567 millones de versiones del ledger (~97-98 %) son **cambios d
   - Su valor por defecto en mainnet es `true`, es decir, **se siguen guardando** los valores previos; la opción solo afecta a lo que se escriba a partir de su activación.
   - Además, `v1.4.0.0` **elimina la Mesh API**.
 
+> [!NOTE]
+> **Actualización medida en diciembre de 2026 (mainnet ~575 M de versiones, `v1.4.0.0`):**
+> - **Orden real medido en disco:** `transaction_receipts` (394,1 GB) > `local_transaction_executions` (132,6 GB) > `committed_transaction_identifiers` (123,2 GB) > `*_accu_tree_slices` (52,6 GB cada uno) > `ledger_transaction_hashes` (23,9 GB) > `raw_ledger_transactions` (19,5 GB); total **818,6 GB** con índices (**659,2 GB** sin índices).
+> - **Recompresión completa verificada R1** (con [`linuxx5046/babylon-rocksdb-tuning`](https://github.com/linuxx5046/babylon-rocksdb-tuning)): **818,6 GB → 325,1 GB (−60 %)** y **62 104 → 1 340 SST (−98 %)** en mainnet; **34,91 → 20,44 GB (−41 %)** en Stokenet.
+> - **Poda de historial a 30 días** en `genkipool/babylon-node`: **16,4 GB** en mainnet y **8 GB** en Stokenet.
+> - **Perfil ligero R2 (`radixd`):** RSS + swap en mainnet **9,19-9,27 → 2,91-2,96 GiB (−68 %)** en 24 h; validador en Stokenet **4,05 GiB** de RSS medio en 7 días con tope `memory.max` de 4,5 GiB (cabe holgadamente en un servidor de **8 GB**; 4 GB con margen sigue requiriendo R11 en Rust). Datos completos en el [informe de progreso F0.2-F0.7](progreso-f0-2-a-f0-7-mediciones-r1-r2-y-radixd.md).
+
 <a id="s9-4"></a>
 
 ## 9.4 Cambios: qué hacer, dónde y cómo

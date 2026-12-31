@@ -115,6 +115,9 @@ sequenceDiagram
    - La interfaz `LedgerBackend` de los clientes permite pasar después a la API nativa del nodo, al cliente ligero (E5) y, si se adopta, a Hyperscale (capítulo [11](11-evolucion-hyperscale.md#s11)), sin rehacer la lógica de las aplicaciones.
 5. **Riesgo controlado.** No toca el consenso ni el núcleo del nodo. Es un proceso aparte que se puede detener o reiniciar sin afectar al nodo.
 
+> [!NOTE]
+> **Actualización medida en diciembre de 2026 (`radixd`, mainnet ~575-580,8 M de versiones):** el índice integrado de `radixd` ocupa **2-3 GB** en mainnet (**1 GB** en Stokenet), muy por debajo de la estimación inicial de 10-50 GB. Incluyendo el nodo subyacente en disco: un nodo oficial completo con índices ocupa **818,6 GB**; recomprimido con R1 ([`linuxx5046/babylon-rocksdb-tuning`](https://github.com/linuxx5046/babylon-rocksdb-tuning)) baja a **325,1 GB (−60 %)**; podado a 30 días ocupa **16,4 GB** (+ 2-3 GB del índice de `radixd`, con el historial antiguo exportado a **157,6 GB** de ficheros Parquet externos en F4 de `radixd`) — frente a un nodo completo más ~2,5 TB de PostgreSQL del Gateway. Cifras completas en el [informe de progreso F0.5 / F1.1-F1.4](progreso-f0-5-f1-1-f1-3-f1-4-indexador-y-api-radixd.md).
+
 **Lo que E3 no da, y cómo se cubre:**
 
 - **Estado histórico arbitrario** (`at_ledger_state` antiguo):

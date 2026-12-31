@@ -22,14 +22,14 @@ Report dated 3 November 2026.
 | End of Gateway funding | **31 Dec 2026** |
 | Gateway database | **~2.5 TB** (estimate), +60 GB/month |
 | Mainnet ledger (compressed snapshot, Sep 2026) | **274 GiB**, +5-8 GiB/month |
-| Mainnet state versions (Nov 2026) | **~567 million**, ~97-98 % round updates |
+| Mainnet state versions (Dec 2026) | **~580.8 million** (30 Dec 2026; ~567 M in Nov 2026), ~97-98 % round updates |
 | User transactions since genesis | **~10-15 million** (estimate) |
-| Capabilities the node already covers without the Gateway | **9 of 19** fully and 2 partly (table 3.2) |
-| Mainnet node disk (measurement contributed by Daffy, a community member, Nov 2026) | **~493 GB**; ~600 GB with the account change index; +~65 GB/year |
-| Proposed light indexer | **~10-50 GB** added to the node (estimate) |
+| Capabilities the node already covers without the Gateway | **9 of 19** fully and 2 partly (table 3.2); **36 of 36** Gateway routes implemented in `radixd` (Dec 2026) |
+| Mainnet node disk (measured, Dec 2026, ~575 M versions) | Official: **818.6 GB** with indexes / **659.2 GB** without; R1 recompressed ([`linuxx5046`](https://github.com/linuxx5046/babylon-rocksdb-tuning)): **325.1 GB (−60 %)**; pruned 30 days: **16.4 GB** |
+| Light indexer (`radixd`, measured Dec 2026) | **2-3 GB** on mainnet (**1 GB** on Stokenet), vs 10-50 GB originally estimated |
 | Active validators (3 Nov 2026) | **100** (of 290 registered) |
 | XRD holders (3 Nov 2026) | **435,605** |
-| Node RAM today → target | **16 GB** (official requirement) → **4-8 GB** (target, estimate) |
+| Node RAM: official → measured with R1+R2 (Dec 2026) → target | **16 GB** official (9.2-22.4 GiB measured RSS) → **2.9-4.4 GiB** measured with Java (8 GB server) → **4 GB** target with Rust (R11) |
 
 ## Phase completion
 
@@ -38,16 +38,16 @@ One row per task of each phase of the [roadmap](docs/en/08-roadmap.md#s8-1). Onl
 | Phase · task | Developer | Difficulty | Cost | Status | Date |
 |---|---|---|---|---|---|
 | **[F0.1 · Olympia archive and explorer](docs/en/progress-f0-1-olympia-archive-and-explorer.md)** | GENKIPOOL | Low | 0 USD | Completed | 8 Nov 2026 |
-| F0.2 · Record the public Gateway | | | | | |
-| F0.3 · Measure disk and RAM of a mainnet node | | | | | |
-| F0.4 · R1 and R2 on Stokenet | | | | | |
-| F0.5 · `radix-lite-indexer` prototype | | | | | |
-| F0.6 · `babylon-nodecli` profile | | | | | |
-| F0.7 · History experiment | | | | | |
-| F1.1 · History, NFT, role-rule, locker and emission indexes (a-g) | | | | | |
+| **[F0.2 · Record the public Gateway](docs/en/progress-f0-2-to-f0-7-measurements-r1-r2-and-radixd.md#f0-2)** | GENKIPOOL | Low | 0 USD | Completed | 7 Dec 2026 |
+| **[F0.3 · Measure disk and RAM of a mainnet node](docs/en/progress-f0-2-to-f0-7-measurements-r1-r2-and-radixd.md#f0-3)** | GENKIPOOL | Low | 0 USD | Completed | 7 Dec 2026 |
+| **[F0.4 · R1 and R2 on Stokenet (and mainnet)](docs/en/progress-f0-2-to-f0-7-measurements-r1-r2-and-radixd.md#f0-4)** | GENKIPOOL, [linuxx5046](https://github.com/linuxx5046) | Low-medium | 0 USD | Completed | 22 Dec 2026 |
+| **[F0.5 · `radix-lite-indexer` prototype (`radixd` full indexer & API)](docs/en/progress-f0-5-f1-1-f1-3-f1-4-radixd-indexer-and-api.md#f0-5)** | GENKIPOOL | Medium | 0 USD | Completed | 28 Dec 2026 |
+| **[F0.6 · `babylon-nodecli` profile (unified in `radixd` / `radix-cli`)](docs/en/progress-f0-2-to-f0-7-measurements-r1-r2-and-radixd.md#f0-6)** | GENKIPOOL | Low-medium | 0 USD | Completed | 22 Dec 2026 |
+| **[F0.7 · History experiment (N10a and Parquet)](docs/en/progress-f0-2-to-f0-7-measurements-r1-r2-and-radixd.md#f0-7)** | GENKIPOOL | Medium | 0 USD | Completed | 30 Dec 2026 |
+| **[F1.1 · History, NFT, role-rule, locker and emission indexes (a-g)](docs/en/progress-f0-5-f1-1-f1-3-f1-4-radixd-indexer-and-api.md#f1-1)** | GENKIPOOL | Medium | 0 USD | Completed | 28 Dec 2026 |
 | F1.2 · Explorer indexes (h-j) and first `radix-explorer` release | | | | | |
-| F1.3 · Transaction resubmission and public mode with limits | | | | | |
-| F1.4 · Indexer cache and load test | | | | | |
+| **[F1.3 · Transaction resubmission and public mode with limits](docs/en/progress-f0-5-f1-1-f1-3-f1-4-radixd-indexer-and-api.md#f1-3)** | GENKIPOOL | Medium | 0 USD | Completed | 28 Dec 2026 |
+| **[F1.4 · Indexer cache and load test](docs/en/progress-f0-5-f1-1-f1-3-f1-4-radixd-indexer-and-api.md#f1-4)** | GENKIPOOL | Medium | 0 USD | Completed | 28 Dec 2026 |
 | F1.5 · Index snapshots | | | | | |
 | F1.6 · R3-R4 in `babylon-node` | | | | | |
 | F1.7 · `api_endpoints` convention | | | | | |
@@ -96,6 +96,8 @@ One row per task of each phase of the [roadmap](docs/en/08-roadmap.md#s8-1). Onl
 - [Sources, methodology and open questions](docs/en/sources-and-methodology.md)
 - [Glossary](docs/en/glossary.md)
 - [Progress · F0.1 Olympia archive and explorer](docs/en/progress-f0-1-olympia-archive-and-explorer.md)
+- [Progress · F0.2-F0.7 measurements, R1-R2, `radixd` and history export](docs/en/progress-f0-2-to-f0-7-measurements-r1-r2-and-radixd.md)
+- [Progress · F0.5, F1.1, F1.3 and F1.4: `radixd` indexer, full Gateway API and load tests](docs/en/progress-f0-5-f1-1-f1-3-f1-4-radixd-indexer-and-api.md)
 
 **The three final stages:** [A · keep improving Babylon (node in Rust)](docs/en/09-lighter-nodes.md#s9-4) · [B · migrate to Hyperscale](docs/en/11-hyperscale-evolution.md) · [C · shard Babylon while keeping Scrypto](docs/en/13-xian-with-scrypto.md). They are compared in [chapter 8](docs/en/08-roadmap.md#s8-2).
 
@@ -108,7 +110,7 @@ One row per task of each phase of the [roadmap](docs/en/08-roadmap.md#s8-1). Onl
 3. **Six strategies were compared.** Based on the measured data, the most suitable combines two (E3 and E2), with E6 (keeping specific applications' data on ledger, such as votes) as a complement:
    - **Short term (E3): a light indexer next to each node**, which eliminates the Gateway. The Gateway ceases to exist.
      - So that already-released wallets and dApps keep working without an update, the indexer accepts the same requests those applications send today. Only the **API format (requests and responses)** is kept, not the Gateway software.
-     - It would add **about 10-50 GB** of indexes (estimate) to a full node, which today takes ~493-600 GB according to a measurement contributed by Daffy, a community member. The Gateway adds **~2.5 TB** to that same node. The cost is almost nil for anyone who already runs a node.
+     - It would add **about 10-50 GB** of indexes (initial estimate; **measured at 2-3 GB** in `radixd` on mainnet in Dec 2026) to a full node, which today takes 818.6 GB official with indexes → **325.1 GB** with R1 → **16.4 GB** pruned to 30 days ([F0.2-F0.7](docs/en/progress-f0-2-to-f0-7-measurements-r1-r2-and-radixd.md), [F0.5 / F1.1-F1.4](docs/en/progress-f0-5-f1-1-f1-3-f1-4-radixd-indexer-and-api.md)). The Gateway adds **~2.5 TB** to that same node. The cost is almost nil for anyone who already runs a node.
      - A **public** read node needs more resources than a personal one, depending on the traffic it serves. This is handled with batch reads in the node, a cache in the indexer and many read nodes instead of one (section [6.4](docs/en/06-recommended-solution.md#s6-4)).
      - It includes what **transaction explorers** need, and is complemented by an **open-source reference explorer**.
      - **History without a central service:** nodes export their history in verifiable segments, with the validators' proofs inside, before pruning it, and those segments are replicated across stores run by different operators (section [6.5](docs/en/06-recommended-solution.md#s6-5), based on a design contributed by Daffy, a community member).
@@ -116,7 +118,7 @@ One row per task of each phase of the [roadmap](docs/en/08-roadmap.md#s8-1). Onl
    - **On-ledger discovery:** applications get the list of access points from validator metadata instead of using a fixed address.
 4. **Lighter nodes (chapter [9](docs/en/09-lighter-nodes.md#s9)).**
    - Today a mainnet node reserves 12 GB of memory for Java, runs RocksDB with no memory limits and keeps the full history; the compressed ledger is already 274 GiB.
-   - With specific code changes (tuning RocksDB, pruning data used only by APIs, bootstrapping from a verified snapshot and, later, migrating the core from Java to Rust), a validator or full node **could run with at most 8 GB of RAM, and plausibly 4 GB, with 500 GB of disk or less** (estimates to be confirmed by measuring a real node). A mainnet node already takes ~493 GB without the account change index and ~600 GB with it, which is enabled by default, and grows ~65 GB a year (measurement contributed by Daffy, a community member). Staying under 500 GB requires the disk changes R3-R8.
+   - With specific code changes (tuning RocksDB, pruning data used only by APIs, bootstrapping from a verified snapshot and, later, migrating the core from Java to Rust), a validator or full node **could run with at most 8 GB of RAM, and plausibly 4 GB, with 500 GB of disk or less** (measured in Dec 2026 at **2.9-4.4 GiB** Java RSS — fitting comfortably in an **8 GB** server — and **325.1 GB** with R1 or **16.4 GB** pruned to 30 days; 4 GB with headroom remains the goal of R11 in Rust, see [F0.2-F0.7](docs/en/progress-f0-2-to-f0-7-measurements-r1-r2-and-radixd.md)). Staying under 500 GB without pruning is already achieved by R1, and keeping disk tiny long-term uses pruning plus exported Parquet history.
 5. **Possible final stages (chapters [11](docs/en/11-hyperscale-evolution.md#s11) and [13](docs/en/13-xian-with-scrypto.md#s13)).** Governance will choose between keeping improving Babylon (FINAL A), migrating to Hyperscale (FINAL B) or sharding Babylon while keeping Scrypto (FINAL C). On Hyperscale:
    - Hyperscale is open source, but it is **a new network**: a different virtual machine, different addresses and no Scrypto compatibility. Adopting it means migrating balances and **rewriting applications**.
    - The work would fall to the community. The recommended strategy is a genesis with **verifiable claims** of balances using cryptographic proofs.
@@ -236,12 +238,13 @@ This is a technical table: the names of technologies from other networks (Geyser
 - The final capacity, including the one-million-transactions-per-second target, is **not proven** for contracts like Scrypto and must be measured.
 - Recommendation: do stage C0 first, which measures on real mainnet history how many transactions would touch several shards. It is cheap and helps decide between FINAL A, B and C.
 
-**Still to validate with a prototype:**
+**Validated in December 2026 (and what remains pending):**
 
-- the real size of the indexes;
-- indexing speed from genesis;
-- exact compatibility of responses with what wallets expect;
-- the real per-table ledger size on a mainnet node.
+- **Real index size (validated):** **2-3 GB** on mainnet, **1 GB** on Stokenet ([F0.5](docs/en/progress-f0-5-f1-1-f1-3-f1-4-radixd-indexer-and-api.md#f0-5)).
+- **Indexing speed (validated):** seeded directly from mainnet state in **75 min** (peak 1,180 MiB), no genesis replay needed ([F0.5](docs/en/progress-f0-5-f1-1-f1-3-f1-4-radixd-indexer-and-api.md#f0-5)).
+- **Wallet compatibility (validated):** **5,050 of 5,073** live mainnet Gateway requests identical (23 explained), and official Android Radix Wallet + `radix-community` validated live on mainnet ([F0.5 / F1.1](docs/en/progress-f0-5-f1-1-f1-3-f1-4-radixd-indexer-and-api.md#e2e)).
+- **Per-table mainnet ledger size (validated):** **818.6 GB** official with indexes → **325.1 GB** with R1 → **16.4 GB** pruned 30 days ([F0.3-F0.4](docs/en/progress-f0-2-to-f0-7-measurements-r1-r2-and-radixd.md#f0-3)).
+- **Still pending:** wiring full older Parquet history into pruned nodes (`radixd` F4 / F1.8), external security audit, 7-day mainnet endurance test, client failover/discovery (F2), and the Rust node core (R11).
 
 ## Next steps and governance decisions
 
@@ -249,12 +252,12 @@ This is a technical table: the names of technologies from other networks (Geyser
 
 | Who | Action | When | How to contribute it |
 |---|---|---|---|
-| Node operators | Publish per-column-family size (`raw_db_size` metrics) and the real RAM use (RSS) of a mainnet node | As soon as possible | "Data or measurement" issue template |
-| Node operators | Test the reduced-memory profile (R2) and RocksDB settings (R1) on Stokenet | Nov-Dec 2026 | "Data or measurement" template |
-| Developers | Build the light-indexer prototype (section [7.1](docs/en/07-per-repository-changes.md#s7-1)) and record real Gateway responses for conformance tests **while it is still running** | Before 31 Dec 2026 | Pull requests linking the prototype |
+| Node operators | Publish per-column-family size (`raw_db_size` metrics) and the real RAM use (RSS) of a mainnet node | **Completed Dec 2026** ([F0.3](docs/en/progress-f0-2-to-f0-7-measurements-r1-r2-and-radixd.md#f0-3)); additional independent readings still welcome | "Data or measurement" issue template |
+| Node operators | Test the reduced-memory profile (R2) and RocksDB settings (R1) on Stokenet (and mainnet) | **Completed Dec 2026** ([F0.4](docs/en/progress-f0-2-to-f0-7-measurements-r1-r2-and-radixd.md#f0-4)); further community testing welcome | "Data or measurement" template |
+| Developers | Build the light-indexer prototype (section [7.1](docs/en/07-per-repository-changes.md#s7-1)) and record real Gateway responses for conformance tests **while it is still running** | **Completed Dec 2026** ([F0.2](docs/en/progress-f0-2-to-f0-7-measurements-r1-r2-and-radixd.md#f0-2), [F0.5](docs/en/progress-f0-5-f1-1-f1-3-f1-4-radixd-indexer-and-api.md#f0-5)) | [`genkipool/radix-babylon-node-rust`](https://github.com/genkipool/radix-babylon-node-rust) |
 | Developers | Implement the `LedgerBackend` interface in Sargon and failover in the RDT and ROLA (section [10.4](docs/en/10-implementation-guide.md#s10-4)) | 2027 | Pull requests in the affected repositories |
 | Community | Seal the Olympia archive with several independent signatures (section [10.5](docs/en/10-implementation-guide.md#s10-5)); the export and its publication are done ([F0.1](docs/en/progress-f0-1-olympia-archive-and-explorer.md)) | When the signers are agreed | Notes in `community/` |
-| Developers | History export experiment: two exporters next to two Stokenet nodes, comparing their segments (section [10.8](docs/en/10-implementation-guide.md#s10-8)) | Nov-Dec 2026 | Pull requests and results in `community/` |
+| Developers | History export experiment: deterministic segments verified against signed proofs (section [10.8](docs/en/10-implementation-guide.md#s10-8)) | **Completed Dec 2026** ([F0.7](docs/en/progress-f0-2-to-f0-7-measurements-r1-r2-and-radixd.md#f0-7)); public mirrors in progress (F1.8) | Pull requests and results in `community/` |
 | Researchers and developers | Stage C0: replay mainnet history and measure how many transactions would touch several shards (section [13.10](docs/en/13-xian-with-scrypto.md#s13-10)) | Jan-Aug 2027 | Pull requests and a report in `community/` |
 | Validators | Publish their access points in the `api_endpoints` metadata (section [10.2](docs/en/10-implementation-guide.md#s10-2)) once read nodes exist | When the indexer exists | — |
 

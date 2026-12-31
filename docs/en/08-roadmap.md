@@ -17,9 +17,9 @@ gantt
     axisFormat %b %Y
     section Urgent
     Olympia archive                          :done, 2026-11-05, 4d
-    Light indexer prototype                  :crit, 2026-11-05, 55d
-    Measure disk and RAM; R1-R2 RocksDB and 4 GB profile :crit, 2026-11-10, 50d
-    History export experiment                :2026-11-15, 45d
+    Light indexer prototype                  :done, 2026-11-05, 55d
+    Measure disk and RAM; R1-R2 RocksDB and 4 GB profile :done, 2026-11-10, 50d
+    History export experiment                :done, 2026-11-15, 45d
     End of Gateway funding                   :milestone, 2026-12-31, 0d
     section Parity
     Full indexes and explorers               :2027-01-01, 60d
@@ -76,11 +76,17 @@ The usual confusion is to treat A as a phase before the decision. It is not: **A
 1. **Olympia archive** ([10.5](10-implementation-guide.md#s10-5)): obtain a copy, export, seal with several signatures and publish on IPFS, BitTorrent and Arweave.
    - **Status: completed on 8 Nov 2026** (copy, export, publication on Hugging Face and archive.org, explorer and verification against the Babylon genesis). Sealing with several signatures and the IPFS, BitTorrent and Arweave replicas are left out, by the maintainer's decision. Details in the [progress report](progress-f0-1-olympia-archive-and-explorer.md).
 2. **Record the public Gateway:** real requests and responses for the chapter [2](01-02-current-situation.md#s2) routes, with varied addresses, for the conformance tests ([10.1](10-implementation-guide.md#s10-1)). This is only possible while it is still running.
+   - **Status: completed on 7 Dec 2026** (4,874 mainnet and 4,982 Stokenet requests recorded across 32/36 routes; 5,073 replayed live in F3). Details in the [progress report](progress-f0-2-to-f0-7-measurements-r1-r2-and-radixd.md#f0-2).
 3. **Measure:** per-column-family size (`raw_db_size`) and real RAM of a mainnet node, confirming the contributed measurement (~493 GB).
+   - **Status: completed on 7 Dec 2026** (official `v1.4.0.0` mainnet ~575M versions: 817.8-818.6 GB with indexes / 659.2 GB without, 22.1-22.4 GiB RSS with indexes / 17.8 GiB without, per-CF split and Core API throughput). Details in the [progress report](progress-f0-2-to-f0-7-measurements-r1-r2-and-radixd.md#f0-3).
 4. **R1 and R2 on Stokenet:** RocksDB memory limits and the 4 GB profile, with a long-running test.
+   - **Status: completed on 22 Dec 2026** on both Stokenet and mainnet (R1 using [`linuxx5046/babylon-rocksdb-tuning`](https://github.com/linuxx5046/babylon-rocksdb-tuning): mainnet 818.6 → 325.1 GB, −60 %; Stokenet 34.91 → 20.44 GB, −41 %; R2: mainnet 2.91-2.96 GiB over 24 h, Stokenet 4.05 GiB avg over 7 days under 4.5 GiB `memory.max`). Details in the [progress report](progress-f0-2-to-f0-7-measurements-r1-r2-and-radixd.md#f0-4).
 5. **`radix-lite-indexer` prototype** with the critical subset: state, submission with resubmission, preview, balances, NFTs, metadata, subintents and validators ([10.1](10-implementation-guide.md#s10-1)).
+   - **Status: completed on 28 Dec 2026** (exceeded: full `radixd` embedded index of 2-3 GB on mainnet, all 36 Gateway API routes, 5,050/5,073 identical answers vs live mainnet Gateway, validated with Android Radix Wallet and `radix-community`). Details in the [progress report](progress-f0-5-f1-1-f1-3-f1-4-radixd-indexer-and-api.md#f0-5).
 6. **`babylon-nodecli` profile** to deploy node and indexer together.
+   - **Status: completed on 22 Dec 2026** (unified into `radixd` / `radix-cli` with `radixd.toml`, `import`, verified snapshots, rollback on failed update and hardened systemd unit). Details in the [progress report](progress-f0-2-to-f0-7-measurements-r1-r2-and-radixd.md#f0-6).
 7. **History experiment** ([10.8](10-implementation-guide.md#s10-8)): two exporters next to two nodes, checking that their segments are identical.
+   - **Status: completed on 30 Dec 2026** (determinism verified cryptographically against signed epoch proofs and byte-for-byte via N10a on Stokenet and mainnet epoch 364,877 with 0 byte diffs; Stokenet 40M-version Parquet prototype 9.0 GB; full mainnet `export run` 580,771,405 tx = 157.6 GB; two-node cross-operator replica comparison moves to F1.8). Details in the [progress report](progress-f0-2-to-f0-7-measurements-r1-r2-and-radixd.md#f0-7).
 
 **Deliverables:** Olympia archive sealed and replicated; prototype published; measurements published; history experiment report.
 **Success criterion:** the Android and iOS wallets, the RDT and ROLA work on Stokenet and mainnet pointed at the prototype, and the conformance tests for the critical subset pass.
@@ -90,9 +96,12 @@ The usual confusion is to treat A as a phase before the decision. It is not: **A
 **Goal:** cover everything clients and explorers use, with several independent operators.
 
 1. History, NFT-location, role-rule, locker and emission indexes (indexes a-g, section [7.1](07-per-repository-changes.md#s7-1)).
+   - **Status: completed on 28 Dec 2026** in `radixd` (all 36 Gateway API routes; recent 8M-version window in index while F4 wires older Parquet history). Details in the [progress report](progress-f0-5-f1-1-f1-3-f1-4-radixd-indexer-and-api.md#f1-1).
 2. Explorer indexes: holders, statistics and search (h-j) and the first release of `radix-explorer`.
 3. Transaction resubmission and public mode with limits ([10.1](10-implementation-guide.md#s10-1)).
+   - **Status: completed on 28 Dec 2026** in `radixd` (5 retries over 2.5 min; `public_http` with per-client/per-network work budgets, `429`/`503` + `Retry-After` and TLS hot-reload). Details in the [progress report](progress-f0-5-f1-1-f1-3-f1-4-radixd-indexer-and-api.md#f1-3).
 4. Indexer cache and a **load test** of a public read node ([6.4](06-recommended-solution.md#s6-4)).
+   - **Status: completed on 28 Dec 2026** in `radixd` (shared caches, 384 req/s on 20-entity details, 8,235 req/s on KVS keys, 9-hour mainnet abuse test from 256 networks with 1-11 ms median for normal clients). Details in the [progress report](progress-f0-5-f1-1-f1-3-f1-4-radixd-indexer-and-api.md#f1-4).
 5. Index snapshots, so that a new operator does not have to index from genesis.
 6. R3-R4 in `babylon-node`: validators without API indexes and receipts without previous values ([9.4](09-lighter-nodes.md#s9-4)).
 7. The `api_endpoints` convention in validator metadata ([10.2](10-implementation-guide.md#s10-2)).
