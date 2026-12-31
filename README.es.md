@@ -40,7 +40,7 @@ Una fila por tarea de cada fase de la [hoja de ruta](docs/es/08-hoja-de-ruta.md#
 | **[F0.1 · Archivo de Olympia y explorador](docs/es/progreso-f0-1-archivo-y-explorador-olympia.md)** | GENKIPOOL | Baja | 0 EUR | Completada | 8-nov-2026 |
 | **[F0.2 · Grabar el Gateway público](docs/es/progreso-f0-2-a-f0-7-mediciones-r1-r2-y-radixd.md#f0-2)** | GENKIPOOL | Baja | 0 EUR | Completada | 7-dic-2026 |
 | **[F0.3 · Medir disco y RAM de un nodo de mainnet](docs/es/progreso-f0-2-a-f0-7-mediciones-r1-r2-y-radixd.md#f0-3)** | GENKIPOOL | Baja | 0 EUR | Completada | 7-dic-2026 |
-| **[F0.4 · R1 y R2 en Stokenet (y mainnet)](docs/es/progreso-f0-2-a-f0-7-mediciones-r1-r2-y-radixd.md#f0-4)** | GENKIPOOL, [linuxx5046](https://github.com/linuxx5046) | Baja-media | 0 EUR | Completada | 22-dic-2026 |
+| **[F0.4 · Ajuste de RocksDB (R1) y perfil de memoria reducida (R2) en Stokenet y mainnet](docs/es/progreso-f0-2-a-f0-7-mediciones-r1-r2-y-radixd.md#f0-4)** | [linuxx5046](https://github.com/linuxx5046) | Baja-media | 0 EUR | Completada | 22-dic-2026 |
 | **[F0.5 · Prototipo de `radix-lite-indexer` (indexador y API completa en `radixd`)](docs/es/progreso-f0-5-f1-1-f1-3-f1-4-indexador-y-api-radixd.md#f0-5)** | GENKIPOOL | Media | 0 EUR | Completada | 28-dic-2026 |
 | **[F0.6 · Perfil en `babylon-nodecli` (unificado en `radixd` / `radix-cli`)](docs/es/progreso-f0-2-a-f0-7-mediciones-r1-r2-y-radixd.md#f0-6)** | GENKIPOOL | Baja-media | 0 EUR | Completada | 22-dic-2026 |
 | **[F0.7 · Experimento de historial (N10a y Parquet)](docs/es/progreso-f0-2-a-f0-7-mediciones-r1-r2-y-radixd.md#f0-7)** | GENKIPOOL | Media | 0 EUR | Completada | 30-dic-2026 |
